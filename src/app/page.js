@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import FlyThrough3D from "@/components/FlyThrough3D";
 import GenieScroll from "@/components/GenieScroll";
+import HomeSectionDock from "@/components/HomeSectionDock";
 import LiquidCursor from "@/components/LiquidCursor";
 import ParticleDisintegration from "@/components/ParticleDisintegration";
 import SoundEngine from "@/components/SoundEngine";
@@ -291,8 +292,8 @@ function Hero() {
           </Reveal>
           <Reveal>
             <div className="hero-actions">
-              <a className="button button-dark" href="#contact">Start a project <Arrow diagonal />
-              </a>
+              <Link className="button button-dark" href="/contact">Start a project <Arrow diagonal />
+              </Link>
               <a className="text-link" href="#work">Explore our work <Arrow />
               </a>
             </div>
@@ -330,7 +331,7 @@ function Marquee() {
 }
 
 function Introduction() {
-  return <section className="intro section-wrap">
+  return <section className="intro section-wrap" id="intro-section">
 
     <div className="intro-grid">
       <Reveal>
@@ -342,8 +343,8 @@ function Introduction() {
         <div className="intro-aside">
           <span className="crosshair">✳</span>
           <p>Peramedia works with growing businesses to turn operational problems into simple, scalable digital products.</p>
-          <a className="text-link" href="#contact">Tell us what needs to work better <Arrow />
-          </a>
+          <Link className="text-link" href="/contact">Tell us what needs to work better <Arrow />
+          </Link>
         </div>
       </Reveal>
     </div>
@@ -383,7 +384,7 @@ function Services() {
       </Reveal>
     </div>
     <div className="services-layout">
-      <div className="service-list">{services.map(([number, name, description], index) => <a className={`service-row${active === index ? " is-active" : ""}`} href="#contact" key={number} onMouseEnter={() => handleActivate(index)} onFocus={() => handleActivate(index)}>
+      <div className="service-list">{services.map(([number, name, description], index) => <Link className={`service-row${active === index ? " is-active" : ""}`} href="/services" key={number} onMouseEnter={() => handleActivate(index)} onFocus={() => handleActivate(index)}>
         <span className="service-number">{number}</span>
         <span className="service-main">
           <strong>{name}</strong>
@@ -392,7 +393,7 @@ function Services() {
         <span className="service-arrow">
           <Arrow diagonal />
         </span>
-      </a>
+      </Link>
       )}</div>
       <div className="service-preview">
         <div className="preview-top">
@@ -410,15 +411,47 @@ function Services() {
     ;
 }
 
-function ProjectArt({ project }) {
+function ProjectArt({ project, showLive = false, onToggleLive }) {
+  const canEmbed = Boolean(project.liveDemo && project.liveDemo.startsWith("https://"));
+
+  if (showLive && canEmbed) {
+    return <div className={`project-visual project-visual-live project-${project.type}`} aria-label={`${project.name} live website preview`}>
+      <div className="project-visual-top">
+        <span>
+          <i /> LIVE WEBSITE PREVIEW</span>
+        <button type="button" className="project-preview-toggle is-active" onClick={onToggleLive}>
+          CLOSE PREVIEW ×
+        </button>
+      </div>
+      <div className="project-live-frame-wrap">
+        <iframe
+          src={project.liveDemo}
+          title={`${project.name} live website preview`}
+          className="project-live-frame"
+          loading="lazy"
+        />
+      </div>
+      <div className="project-visual-index">
+        <span>INTERACTIVE EMBED</span>
+        <span>{project.number} — {projectCount}</span>
+      </div>
+    </div>;
+  }
+
   if (project.previewTitle) {
     return <div className={`project-visual project-visual-branded project-${project.type}`} aria-label={`${project.name} branded project preview`}>
       <div className="project-visual-top">
         <span>
           <i /> PERAMEDIA / PROJECT PREVIEW</span>
-        <span>{project.number} — {projectCount}</span>
+        {canEmbed
+          ? <button type="button" className="project-preview-toggle" onClick={(e) => { e.stopPropagation(); onToggleLive?.(); }}>
+            PREVIEW SITE ↗
+          </button>
+          : <span>{project.number} — {projectCount}</span>
+        }
       </div>
       <div className={`project-preview project-preview-${project.type}`} aria-hidden="true">
+        <span className="project-preview-sheen" />
         <span className="project-preview-label">{project.previewLabel}</span>
         <div className="project-preview-symbol">
           <i />
@@ -426,6 +459,7 @@ function ProjectArt({ project }) {
           <i />
         </div>
         <strong>{project.previewTitle}</strong>
+        <span className="project-preview-chip">{project.tags[0]} · LIVE</span>
         <span className="project-preview-caption">A BRANDED PREVIEW · NOT A PRODUCT SCREENSHOT</span>
       </div>
       <div className="project-visual-index">
@@ -451,8 +485,11 @@ function ProjectArt({ project }) {
 }
 
 function FeaturedProject({ project, index }) {
+  const [showLive, setShowLive] = useState(true);
+  const canEmbed = Boolean(project.liveDemo && project.liveDemo.startsWith("https://"));
+
   return <article className={`project-card project-card-${index + 1} project-card-featured${project.flagship ? " project-card-flagship" : ""}`} key={project.name}>
-    <ProjectArt project={project} />
+    <ProjectArt project={project} showLive={showLive} onToggleLive={() => setShowLive((v) => !v)} />
     <div className="project-info">
       <div>
         <p className="project-category">{project.number} <i>·</i>
@@ -471,6 +508,11 @@ function FeaturedProject({ project, index }) {
     <div className="project-actions">
       <a href={project.liveDemo} target="_blank" rel="noopener noreferrer">Live demo <Arrow diagonal />
       </a>
+      {canEmbed && (
+        <button type="button" className="project-action-btn" onClick={() => setShowLive((v) => !v)}>
+          {showLive ? "Hide preview" : "Live preview"} <Arrow />
+        </button>
+      )}
       {project.source
         ? <a href={project.source} target="_blank" rel="noopener noreferrer">GitHub <Arrow diagonal />
         </a>
@@ -518,7 +560,7 @@ function Work() {
     <div className="project-grid">{projects.map((project, index) => project.liveDemo
       ? <FeaturedProject project={project} index={index} key={project.name} />
       : <article className={`project-card project-card-${index + 1}`} key={project.name}>
-        <a className="project-link" href="#contact" aria-label={`Discuss a project like ${project.name}`}>
+        <Link className="project-link" href="/contact" aria-label={`Discuss a project like ${project.name}`}>
           <ProjectArt project={project} />
           <div className="project-info">
             <div>
@@ -533,19 +575,37 @@ function Work() {
             <div className="project-tags">{project.tags.split(" · ").map((tag) => <span key={tag}>{tag}</span>
             )}</div>
           </div>
-        </a>
+        </Link>
       </article>
     )}</div>
     <div className="work-end">
       <span>GOOD WORK STARTS WITH THE RIGHT QUESTION.</span>
-      <a className="text-link" href="#contact">Have one for us? <Arrow />
-      </a>
+      <Link className="text-link" href="/contact">Have one for us? <Arrow />
+      </Link>
     </div>
   </section>
     ;
 }
 
 function ProblemSolution() {
+  const [transformed, setTransformed] = useState([]);
+  const allTransformed = transformed.length === problems.length;
+
+  const toggleRow = (key) => {
+    setTransformed((prev) =>
+      prev.includes(key) ? prev.filter((item) => item !== key) : [...prev, key]
+    );
+  };
+
+  const toggleAll = () => {
+    setTransformed(allTransformed ? [] : problems.map(([before]) => before));
+    window.dispatchEvent(
+      new CustomEvent("peramedia:disintegrate", {
+        detail: { selector: ".problem-list" },
+      })
+    );
+  };
+
   return <section className="problem section-wrap">
     <div className="problem-heading">
       <Reveal>
@@ -559,17 +619,23 @@ function ProblemSolution() {
         <p>There is a better way to run the work behind your work.</p>
       </Reveal>
     </div>
-    <div className="problem-list">{problems.map(([before, after], index) => <Reveal className="problem-row" key={before}>
-      <span className="problem-index">0{index + 1}</span>
-      <span className="problem-before">{before}</span>
-      <span className="problem-arrow">
-        <Arrow />
-      </span>
-      <span className="problem-after">{after}</span>
-      <span className="problem-check">↗</span>
-    </Reveal>)}</div>
+    <div className="problem-list">{problems.map(([before, after], index) => {
+      const isFlipped = transformed.includes(before);
+      return <button type="button" className={`problem-row${isFlipped ? " is-transformed" : ""}`} key={before} onClick={() => toggleRow(before)} aria-pressed={isFlipped}>
+        <span className="problem-index">0{index + 1}</span>
+        <span className="problem-before">{before}</span>
+        <span className="problem-arrow">
+          <Arrow />
+        </span>
+        <span className="problem-after">{after}</span>
+        <span className="problem-check">↗</span>
+      </button>;
+    })}</div>
     <div className="problem-note">
       <span>YOUR NEXT SYSTEM</span>
+      <button type="button" className="problem-toggle-btn" onClick={toggleAll}>
+        {allTransformed ? "RESET VIEW ↺" : "TRANSFORM ALL →"}
+      </button>
       <span>SHOULD FEEL LIKE A RELIEF <b>✳</b>
       </span>
     </div>
@@ -675,8 +741,8 @@ function BigCta() {
           <p>Tell us what is slowing your business down.<br />We will help you figure out what to build.</p>
         </Reveal>
         <Reveal>
-          <a className="button button-accent" href="#contact">Start a project <Arrow diagonal />
-          </a>
+          <Link className="button button-accent" href="/contact">Start a project <Arrow diagonal />
+          </Link>
         </Reveal>
       </div>
       <span className="cta-orbit" aria-hidden="true">
@@ -689,143 +755,44 @@ function BigCta() {
     ;
 }
 
-function Contact() {
-  const [submissionStatus, setSubmissionStatus] = useState("idle");
-  const [submissionError, setSubmissionError] = useState("");
-
-  async function handleSubmit(event) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    setSubmissionStatus("sending");
-    setSubmissionError("");
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form).entries())),
-      });
-      const result = await response.json();
-      if (!response.ok) {
-        throw new Error(result.error || "We couldn't send your inquiry. Please try again.");
-      }
-
-      form.reset();
-      setSubmissionStatus("success");
-    } catch (error) {
-      console.error("Inquiry submission failed:", error);
-      setSubmissionError(error instanceof Error ? error.message : "We couldn't send your inquiry. Please try again.");
-      setSubmissionStatus("error");
-    }
-  }
-  return <section className="contact section-wrap" id="contact">
-    <div className="contact-heading">
-      <Reveal>
-        <p className="eyebrow section-label">08 / LET&apos;S TALK</p>
-      </Reveal>
-      <Reveal>
-        <h2>Start with<br />
-          <span>the problem.</span>
-        </h2>
-      </Reveal>
-      <Reveal>
-        <p>Tell us a little about what you are trying to solve. We will take it from there.</p>
-      </Reveal>
-      <div className="contact-aside">
-        <span>NO PITCH DECK REQUIRED.</span>
-        <span>JUST A GOOD CONVERSATION <b>↘</b>
-        </span>
-      </div>
-    </div>
-    <div className="form-wrap">
-      <form className="contact-form" onSubmit={handleSubmit} aria-busy={submissionStatus === "sending"}>
-        <label className="contact-honeypot" aria-hidden="true">Leave this field empty<input name="faxNumber" tabIndex={-1} autoComplete="off" />
-        </label>
-        <div className="form-row">
-          <label>Name<input name="name" autoComplete="name" maxLength={100} placeholder="Your name" required />
-          </label>
-          <label>Email<input type="email" name="email" autoComplete="email" maxLength={254} placeholder="you@company.com" required />
-          </label>
-        </div>
-        <div className="form-row">
-          <label>Company<input name="company" autoComplete="organization" maxLength={160} placeholder="Company name" />
-          </label>
-          <label>Website<input type="url" name="website" maxLength={2048} placeholder="https://" />
-          </label>
-        </div>
-        <div className="form-row">
-          <label>Project type<select name="projectType" defaultValue="">
-            <option value="" disabled>Select a project type</option>
-            <option>Web application</option>
-            <option>Business automation</option>
-            <option>Dashboard</option>
-            <option>Customer portal</option>
-            <option>E-commerce</option>
-            <option>AI solution</option>
-            <option>Other</option>
-          </select>
-          </label>
-          <label>Budget<select name="budget" defaultValue="">
-            <option value="" disabled>Select a range</option>
-            <option>$1k–$3k</option>
-            <option>$3k–$5k</option>
-            <option>$5k–$10k</option>
-            <option>$10k+</option>
-            <option>Not sure yet</option>
-          </select>
-          </label>
-        </div>
-        <label>What do you need help with?<textarea name="message" rows="3" maxLength={5000} placeholder="A few details about the problem, the people it affects, or what you have in mind..." required />
-        </label>
-        <div className="form-submit">
-          <p className={`form-status form-status-${submissionStatus}`} role="status" aria-live="polite">{submissionStatus === "success" ? "Inquiry sent. A confirmation email is on its way." : submissionStatus === "error" ? submissionError : submissionStatus === "sending" ? "Sending your inquiry..." : "We usually reply within two business days."}</p>
-          <button className="button button-dark" type="submit" disabled={submissionStatus === "sending"}>{submissionStatus === "sending" ? "Sending..." : "Send project inquiry"} <Arrow diagonal />
-          </button>
-        </div>
-      </form>
-    </div>
-  </section>
-    ;
-}
-
 export default function Home() {
-useEffect(() => {
-if (!window.location.hash) {
-  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  requestAnimationFrame(() => {
+  useEffect(() => {
     if (!window.location.hash) {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      requestAnimationFrame(() => {
+        if (!window.location.hash) {
+          window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        }
+      });
     }
-  });
-}
-const revealItems = document.querySelectorAll(".reveal");
-const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
-}), { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
-revealItems.forEach((item) => observer.observe(item));
-document.documentElement.classList.add("motion-ready");
-return () => { observer.disconnect(); document.documentElement.classList.remove("motion-ready"); };
-}, []);
-return <>
-  <FlyThrough3D />
-  <GenieScroll />
-  <Navbar />
-  <main>
-    <Hero />
-    <Marquee />
-    <Introduction />
-    <Services />
-    <Work />
-    <ProblemSolution />
-    <Process />
-    <WhyPeramedia />
-    <About />
-    <BigCta />
-    <Contact />
-  </main>
-  <Footer />
-  <ParticleDisintegration />
-  <LiquidCursor />
-  <SoundEngine />
-</>;
+    const revealItems = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
+    }), { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+    revealItems.forEach((item) => observer.observe(item));
+    document.documentElement.classList.add("motion-ready");
+    return () => { observer.disconnect(); document.documentElement.classList.remove("motion-ready"); };
+  }, []);
+  return <>
+    <FlyThrough3D />
+    <GenieScroll />
+    <Navbar />
+    <main>
+      <Hero />
+      <Marquee />
+      <Introduction />
+      <Services />
+      <Work />
+      <ProblemSolution />
+      <Process />
+      <WhyPeramedia />
+      <About />
+      <BigCta />
+    </main>
+    <Footer />
+    <ParticleDisintegration />
+    <LiquidCursor />
+    <HomeSectionDock />
+    <SoundEngine />
+  </>;
 }

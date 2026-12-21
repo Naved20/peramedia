@@ -124,9 +124,16 @@ export default function FlyThrough3D() {
     const ctaOrbit = document.querySelector(".cta-orbit");
 
     let t = 0;
+    const startTime = performance.now();
 
     const render = () => {
-      t += 0.012;
+      t += 0.014;
+      const elapsed = (performance.now() - startTime) / 1000;
+      // Smooth 3D hyper-entry burst on page load that settles into a gentle continuous 3D glide
+      const entryBoost = elapsed < 2.4 ? Math.pow(1 - elapsed / 2.4, 2.2) * 14 : 0;
+      const ambientX = Math.sin(t * 0.52) * 0.16;
+      const ambientY = Math.cos(t * 0.41) * 0.12;
+
       const scrollY = window.scrollY;
       const deltaY = scrollY - lastScrollY;
       lastScrollY = scrollY;
@@ -135,6 +142,9 @@ export default function FlyThrough3D() {
       smoothVelocity += (deltaY - smoothVelocity) * 0.16;
       smoothPX += (pointerX - smoothPX) * 0.08;
       smoothPY += (pointerY - smoothPY) * 0.08;
+
+      const camX = smoothPX + ambientX;
+      const camY = smoothPY + ambientY;
 
       const maxScroll = Math.max(
         1,
@@ -147,33 +157,34 @@ export default function FlyThrough3D() {
         progressRef.current.style.transform = `scaleX(${scrollProgress})`;
       }
 
-      // 3D hero fly-through as user dives into the page
+      // 3D hero fly-through as user dives into the page + subtle live 3D float on load
       if (hero && heroInner) {
         const heroHeight = hero.offsetHeight || 820;
         const p = Math.min(1, Math.max(0, smoothScrollY / (heroHeight * 0.92)));
-        const z = p * 220;
-        const rx = p * 9 + smoothPY * -2.2;
-        const ry = smoothPX * 2.6;
+        const z = p * 220 + Math.sin(t * 0.65) * 10;
+        const rx = p * 9 + camY * -2.6;
+        const ry = camX * 3.0;
         const scale = 1 + p * 0.09;
         const opacity = Math.max(0.2, 1 - p * 0.85);
-        heroInner.style.transform = `perspective(1200px) translate3d(${(-smoothPX * 10).toFixed(1)}px, ${(p * -34 - smoothPY * 6).toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        heroInner.style.transform = `perspective(1200px) translate3d(${(-camX * 12).toFixed(1)}px, ${(p * -34 - camY * 7).toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
         heroInner.style.opacity = opacity.toFixed(3);
       }
 
       if (heroArt) {
         const p = Math.min(1, Math.max(0, smoothScrollY / 900));
-        heroArt.style.transform = `perspective(1300px) translate3d(${(-smoothPX * 24).toFixed(1)}px, ${(p * 95 - smoothPY * 16).toFixed(1)}px, ${(p * 140).toFixed(1)}px) rotateY(${(smoothPX * 3.5).toFixed(2)}deg) scale(${(1 + p * 0.14).toFixed(3)})`;
+        const floatZ = Math.cos(t * 0.6) * 16;
+        heroArt.style.transform = `perspective(1300px) translate3d(${(-camX * 26).toFixed(1)}px, ${(p * 95 - camY * 18).toFixed(1)}px, ${(p * 140 + floatZ).toFixed(1)}px) rotateX(${(-camY * 2.4).toFixed(2)}deg) rotateY(${(camX * 4.2).toFixed(2)}deg) scale(${(1.03 + p * 0.14).toFixed(3)})`;
       }
 
       if (ctaOrbit) {
-        ctaOrbit.style.transform = `perspective(900px) rotateX(${(smoothPY * 16).toFixed(1)}deg) rotateY(${(smoothPX * 22).toFixed(1)}deg) rotateZ(${(t * 8 + scrollProgress * 120).toFixed(1)}deg)`;
+        ctaOrbit.style.transform = `perspective(900px) rotateX(${(camY * 16).toFixed(1)}deg) rotateY(${(camX * 22).toFixed(1)}deg) rotateZ(${(t * 8 + scrollProgress * 120).toFixed(1)}deg)`;
       }
 
       // Clear & draw 3D fly-through tunnel
       ctx.clearRect(0, 0, width, height);
-      const cx = width * 0.5 - smoothPX * 75;
-      const cy = height * 0.5 - smoothPY * 50;
-      const speedZ = smoothVelocity * 2.4 + 0.35;
+      const cx = width * 0.5 - camX * 85;
+      const cy = height * 0.5 - camY * 55;
+      const speedZ = smoothVelocity * 2.4 + 2.2 + entryBoost;
 
       // Subtle architectural depth frames
       for (let i = 0; i < frames.length; i++) {
@@ -227,7 +238,7 @@ export default function FlyThrough3D() {
       }
 
       // 3D nodes & velocity warp streaks
-      const streak = Math.min(115, Math.abs(smoothVelocity) * 2.1);
+      const streak = Math.min(115, Math.abs(smoothVelocity) * 2.1 + entryBoost * 4.5);
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
         s.z -= speedZ;

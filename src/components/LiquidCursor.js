@@ -52,7 +52,7 @@ export default function LiquidCursor() {
       if (!el) return;
       isDark = Boolean(
         el.closest(
-          ".marquee, .big-cta, .footer, .button-dark, .about-metrics-band, .about-connect, .about-year-card, .about-filter-pill.is-active, .services-stage-card, .services-scope-summary, .process-terminal, .process-contrast, .process-cadence-day.is-active, .sound-toggle:not(.is-muted), .nav-cta:hover"
+          ".marquee, .big-cta, .footer, .button-dark, .about-metrics-band, .about-connect, .about-year-card, .about-filter-pill.is-active, .services-stage-card, .services-scope-summary, .process-terminal, .process-contrast, .process-cadence-day.is-active, .home-section-dock, .sound-toggle:not(.is-muted), .nav-cta:hover"
         )
       );
       isInteractive = Boolean(

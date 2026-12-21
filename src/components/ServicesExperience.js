@@ -460,7 +460,7 @@ export default function ServicesExperience() {
                   <small>ESTIMATED TIMELINE</small>
                   <strong>{activeBlueprint.turnaround}</strong>
                 </div>
-                <Link className="button button-dark" href="/#contact">
+                <Link className="button button-dark" href="/contact">
                   Book this <Arrow diagonal />
                 </Link>
               </div>
@@ -611,7 +611,7 @@ export default function ServicesExperience() {
                   <small>TARGET PACE</small>
                   <strong>{selectedTimeline}</strong>
                 </div>
-                <Link className="button button-accent" href="/#contact">
+                <Link className="button button-accent" href="/contact">
                   Start this project <Arrow diagonal />
                 </Link>
               </div>
@@ -706,7 +706,7 @@ export default function ServicesExperience() {
                 </p>
               </Reveal>
               <Reveal>
-                <Link className="button button-accent" href="/#contact">
+                <Link className="button button-accent" href="/contact">
                   Start a project <Arrow diagonal />
                 </Link>
               </Reveal>

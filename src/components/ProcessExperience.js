@@ -355,7 +355,7 @@ export default function ProcessExperience() {
 
                 <div className="process-terminal-foot">
                   <span>TRANSPARENT WEEKLY EXECUTION</span>
-                  <Link href="/#contact">
+                  <Link href="/contact">
                     Start phase 01 <Arrow diagonal />
                   </Link>
                 </div>
@@ -502,7 +502,7 @@ export default function ProcessExperience() {
                 </p>
               </Reveal>
               <Reveal>
-                <Link className="button button-accent" href="/#contact">
+                <Link className="button button-accent" href="/contact">
                   Start a project <Arrow diagonal />
                 </Link>
               </Reveal>

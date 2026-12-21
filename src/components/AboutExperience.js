@@ -462,7 +462,7 @@ export default function AboutExperience() {
                       platforms and AI-powered systems.
                     </p>
                     <div className="about-hero-actions">
-                      <Link className="button button-dark" href="/#contact">
+                      <Link className="button button-dark" href="/contact">
                         Start a project <Arrow diagonal />
                       </Link>
                       <a className="text-link" href="#connect">
@@ -781,7 +781,7 @@ export default function AboutExperience() {
 
           <div className="about-cap-grid">
             {services.map(([number, title, description]) => (
-              <Link className="about-cap-card" href="/#contact" key={number}>
+              <Link className="about-cap-card" href="/contact" key={number}>
                 <div className="about-cap-top">
                   <span className="service-number">{number}</span>
                   <Arrow diagonal />
@@ -907,12 +907,12 @@ export default function AboutExperience() {
                   </>
                 ) : (
                   <>
-                    <Link className="about-connect-value" href="/#contact">
+                    <Link className="about-connect-value" href="/contact">
                       Request a call <Arrow diagonal />
                     </Link>
                     <div className="about-connect-foot">
                       <span>Shared after inquiry</span>
-                      <Link className="about-copy-btn" href="/#contact">
+                      <Link className="about-copy-btn" href="/contact">
                         Inquire
                       </Link>
                     </div>
@@ -957,7 +957,7 @@ export default function AboutExperience() {
             </div>
 
             <div className="about-connect-cta-row">
-              <Link className="button button-accent" href="/#contact">
+              <Link className="button button-accent" href="/contact">
                 Start a project <Arrow diagonal />
               </Link>
               <Link className="about-back-link" href="/">

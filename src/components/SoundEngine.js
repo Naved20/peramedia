@@ -25,6 +25,8 @@ const INTERACTIVE_SELECTOR = [
   ".process-gate-item",
   ".contact-wa-card",
   ".contact-channel-card",
+  ".problem-toggle-btn",
+  ".home-section-dock button",
 ].join(", ");
 
 export default function SoundEngine() {
@@ -71,8 +73,20 @@ export default function SoundEngine() {
       return buffer;
     };
 
-    // 1. Soft tactile click
+    const vibrate = (pattern) => {
+      if (mutedRef.current) return;
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        try {
+          navigator.vibrate(pattern);
+        } catch {
+          // Ignore browsers that disallow vibrate outside direct gestures
+        }
+      }
+    };
+
+    // 1. Soft tactile click + haptic tap
     const playClick = (strong = false) => {
+      vibrate(strong ? 15 : 8);
       const ctx = getCtx();
       if (!ctx || ctx.state !== "running") return;
       const now = ctx.currentTime;
@@ -107,8 +121,9 @@ export default function SoundEngine() {
       ping.stop(now + 0.035);
     };
 
-    // 2. Micro glassy hover tick
+    // 2. Micro glassy hover tick + subtle haptic pulse
     const playHoverTick = () => {
+      vibrate(4);
       const ctx = getCtx();
       if (!ctx || ctx.state !== "running") return;
       const now = ctx.currentTime;
@@ -160,8 +175,9 @@ export default function SoundEngine() {
       osc.stop(now + 0.09);
     };
 
-    // 4. Scroll / 3D fly-through & genie air whoosh
+    // 4. Scroll / 3D fly-through & genie air whoosh + gentle haptic tick
     const playScrollWhoosh = (velocity) => {
+      vibrate(5);
       const ctx = getCtx();
       if (!ctx || ctx.state !== "running") return;
       const now = ctx.currentTime;
@@ -187,8 +203,9 @@ export default function SoundEngine() {
       src.stop(now + 0.16);
     };
 
-    // 5. Granular particle disintegration shimmer
+    // 5. Granular particle disintegration shimmer + ripple haptic pattern
     const playDisintegrate = () => {
+      vibrate([12, 24, 18, 26, 10]);
       const ctx = getCtx();
       if (!ctx || ctx.state !== "running") return;
       const now = ctx.currentTime;
@@ -336,6 +353,13 @@ export default function SoundEngine() {
     mutedRef.current = nextMuted;
 
     if (!nextMuted) {
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        try {
+          navigator.vibrate([10, 20, 14]);
+        } catch {
+          // Ignore
+        }
+      }
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (AudioCtx) {
         if (!ctxRef.current) ctxRef.current = new AudioCtx();
@@ -367,15 +391,15 @@ export default function SoundEngine() {
       className={`sound-toggle${muted ? " is-muted" : ""}${unlocked ? " is-live" : ""}`}
       onClick={handleToggle}
       aria-pressed={!muted}
-      aria-label={muted ? "Enable website motion audio" : "Mute website motion audio"}
-      title={muted ? "Turn sound on" : "Turn sound off"}
+      aria-label={muted ? "Enable website audio and haptic feedback" : "Mute website audio and haptic feedback"}
+      title={muted ? "Turn sound & haptics on" : "Turn sound & haptics off"}
     >
       <span className="sound-bars" aria-hidden="true">
         <i />
         <i />
         <i />
       </span>
-      <span>{muted ? "AUDIO OFF" : "AUDIO ON"}</span>
+      <span>{muted ? "FX OFF" : "SOUND + HAPTIC"}</span>
     </button>
   );
 }
