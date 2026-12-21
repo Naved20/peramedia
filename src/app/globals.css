@@ -196,4 +196,105 @@ a:hover .arrow, button:hover .arrow { transform: translate(3px, -2px); }
   .project-actions a, .project-source-unavailable { min-height: 36px; font-size: 10px; }
   .project-details-content ul { grid-template-columns: 1fr; gap: 4px; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }.motion-ready .reveal { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }.motion-ready .reveal { opacity: 1; transform: none; }.liquid-cursor, .flythrough-canvas, .particle-canvas, .depth-progress-track { display: none !important; } }
+
+/* === Spatial Motion System (strictly preserves existing Peramedia palette) === */
+body { overflow-x: clip; }
+main { position: relative; z-index: 1; overflow-x: clip; }
+.footer { position: relative; z-index: 1; }
+.marquee, .problem, .big-cta, .footer { position: relative; z-index: 2; }
+.hero-inner, .hero-backdrop-art { will-change: transform, opacity; transform-style: preserve-3d; }
+
+/* 1. Liquid Cursor (SVG metaball goo + surface-aware theme colors) */
+@media (pointer: fine) {
+  .has-liquid-cursor, .has-liquid-cursor a, .has-liquid-cursor button, .has-liquid-cursor summary, .has-liquid-cursor .project-visual, .has-liquid-cursor .about-mark { cursor: none; }
+  .has-liquid-cursor input, .has-liquid-cursor textarea, .has-liquid-cursor select { cursor: text; }
+  .has-liquid-cursor select { cursor: pointer; }
+}
+.liquid-cursor { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0; transition: opacity .25s ease; }
+.liquid-cursor[data-active="true"] { opacity: 1; }
+.liquid-cursor-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.liquid-cursor-goo { position: absolute; inset: 0; filter: url(#peramedia-liquid-goo); }
+.liquid-blob, .liquid-drop { position: fixed; top: 0; left: 0; border-radius: 50%; background: var(--ink); will-change: transform, width, height; transition: background-color .28s ease; }
+.liquid-cursor[data-tone="dark"] .liquid-blob, .liquid-cursor[data-tone="dark"] .liquid-drop { background: var(--accent); }
+.liquid-cursor[data-interactive="true"][data-tone="light"] .liquid-blob { background: #799f30; }
+.liquid-cursor[data-interactive="true"][data-tone="dark"] .liquid-blob { background: var(--paper); }
+.liquid-cursor-ring { position: fixed; top: 0; left: 0; border-radius: 50%; border: 1px solid rgba(32, 37, 31, .36); will-change: transform, width, height; transition: border-color .28s ease, background-color .28s ease; }
+.liquid-cursor[data-tone="dark"] .liquid-cursor-ring { border-color: rgba(200, 237, 104, .58); }
+.liquid-cursor[data-interactive="true"][data-tone="light"] .liquid-cursor-ring { border-color: #658b1b; background: rgba(200, 237, 104, .14); }
+.liquid-cursor[data-interactive="true"][data-tone="dark"] .liquid-cursor-ring { border-color: var(--accent); background: rgba(200, 237, 104, .12); }
+.liquid-cursor-core { position: fixed; top: 0; left: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px rgba(32, 37, 31, .35); will-change: transform; transition: background-color .24s ease, box-shadow .24s ease; }
+.liquid-cursor[data-tone="dark"] .liquid-cursor-core { background: var(--ink); box-shadow: 0 0 0 1px rgba(200, 237, 104, .5); }
+
+@media (pointer: coarse) {
+  .liquid-cursor { display: none; }
+}
+
+/* 2. 3D Page Fly-Through */
+.flythrough-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; width: 100vw; height: 100vh; }
+.depth-progress-track { position: fixed; top: 0; left: 0; right: 0; z-index: 55; height: 2px; pointer-events: none; background: rgba(32, 37, 31, .06); }
+.depth-progress-bar { display: block; width: 100%; height: 100%; transform: scaleX(0); transform-origin: left center; background: linear-gradient(90deg, #799f30 0%, #c8ed68 100%); will-change: transform; }
+
+/* 3D interactive card tilt & inner depth layers */
+.project-visual, .service-preview, .about-mark { --tilt-rx: 0deg; --tilt-ry: 0deg; --tilt-px: 0px; --tilt-py: 0px; transform: perspective(1050px) rotateX(var(--tilt-rx)) rotateY(var(--tilt-ry)); transform-style: preserve-3d; transition: transform .42s cubic-bezier(.2, .8, .2, 1), background .3s ease, filter .35s ease; will-change: transform; }
+.project-visual.is-tilting, .service-preview.is-tilting, .about-mark.is-tilting { transition: transform .12s ease-out, background .3s ease; }
+.project-visual .project-preview, .service-preview .interface-art, .about-mark .about-logo-mark { transform: translate3d(var(--tilt-px), var(--tilt-py), 28px); transition: transform .42s cubic-bezier(.2, .8, .2, 1); }
+.project-visual.is-tilting .project-preview, .service-preview.is-tilting .interface-art, .about-mark.is-tilting .about-logo-mark { transition: transform .12s ease-out; }
+.project-visual, .about-mark { cursor: pointer; }
+.cta-orbit { transform-style: preserve-3d; will-change: transform; }
+
+/* 3. Particle Disintegration Overlay & Wave States */
+.particle-canvas { position: fixed; inset: 0; z-index: 45; pointer-events: none; width: 100vw; height: 100vh; }
+
+@keyframes peramedia-disintegrate {
+  0% {
+    opacity: 1;
+    filter: blur(0px) contrast(1);
+    clip-path: inset(0 0 0 0);
+    transform: perspective(1050px) rotateX(var(--tilt-rx)) rotateY(var(--tilt-ry)) scale(1);
+  }
+  38% {
+    opacity: .68;
+    filter: blur(.6px) contrast(1.06);
+    clip-path: inset(0 28% 0 0);
+  }
+  100% {
+    opacity: .12;
+    filter: blur(4px) contrast(1.12);
+    clip-path: inset(0 88% 0 0);
+    transform: perspective(1050px) rotateX(var(--tilt-rx)) rotateY(var(--tilt-ry)) scale(.965) translateX(-10px);
+  }
+}
+
+@keyframes peramedia-reassemble {
+  0% {
+    opacity: .12;
+    filter: blur(4px);
+    clip-path: inset(0 88% 0 0);
+    transform: perspective(1050px) rotateX(var(--tilt-rx)) rotateY(var(--tilt-ry)) scale(.965) translateX(8px);
+  }
+  65% {
+    opacity: .92;
+    filter: blur(.5px);
+    clip-path: inset(0 12% 0 0);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    clip-path: inset(0 0 0 0);
+    transform: perspective(1050px) rotateX(var(--tilt-rx)) rotateY(var(--tilt-ry)) scale(1);
+  }
+}
+
+.is-disintegrating { animation: peramedia-disintegrate .62s cubic-bezier(.45, 0, .85, .5) forwards !important; }
+.is-reassembling { animation: peramedia-reassemble .68s cubic-bezier(.16, 1, .3, 1) forwards !important; }
+
+/* 4. Genie Scroll */
+.genie-target { will-change: transform, clip-path, opacity; transform-style: preserve-3d; }
+
+@keyframes genie-dock-pulse {
+  0% { transform: perspective(1150px) scale(.94, 1.05) translateY(20px); opacity: .78; }
+  55% { transform: perspective(1150px) scale(1.012, .992) translateY(-3px); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+.genie-dock-pulse { animation: genie-dock-pulse .72s cubic-bezier(.22, 1, .36, 1); }

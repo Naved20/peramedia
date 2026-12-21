@@ -2,6 +2,10 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import FlyThrough3D from "@/components/FlyThrough3D";
+import GenieScroll from "@/components/GenieScroll";
+import LiquidCursor from "@/components/LiquidCursor";
+import ParticleDisintegration from "@/components/ParticleDisintegration";
 
 const services = [
 ["01", "Custom web applications", "Purpose-built platforms that turn complicated workflows into clear, dependable products."],
@@ -405,6 +409,16 @@ return <section className="intro section-wrap">
 
 function Services() {
 const [active, setActive] = useState(0);
+const handleActivate = (index) => {
+  if (index !== active) {
+    setActive(index);
+    window.dispatchEvent(
+      new CustomEvent("peramedia:disintegrate", {
+        detail: { selector: ".service-preview" },
+      })
+    );
+  }
+};
 const previewType = active === 3 ? "clinicos" : active === 4 ? "stockpilot" : active === 5 ? "fielddesk" : "serviceflow";
 return <section className="services section-wrap" id="services">
   <div className="section-heading">
@@ -421,7 +435,7 @@ return <section className="services section-wrap" id="services">
     </Reveal>
   </div>
   <div className="services-layout">
-    <div className="service-list">{services.map(([number, name, description], index) => <a className={`service-row${active === index ? " is-active" : ""}`} href="#contact" key={number} onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)}>
+    <div className="service-list">{services.map(([number, name, description], index) => <a className={`service-row${active === index ? " is-active" : ""}`} href="#contact" key={number} onMouseEnter={() => handleActivate(index)} onFocus={() => handleActivate(index)}>
         <span className="service-number">{number}</span>
         <span className="service-main">
           <strong>{name}</strong>
@@ -836,7 +850,7 @@ return <footer className="footer">
       </a>
       <p>Software for businesses<br />ready to move forward.</p>
       <span className="footer-location">
-        <i className="status-dot" /> INDEPENDENT STUDIO · UNITED STATES</span>
+        <i className="status-dot" /> INDEPENDENT STUDIO · INDIA </span>
     </div>
     <div className="footer-links">
       <div>
@@ -874,14 +888,11 @@ if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.u
 }), { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
 revealItems.forEach((item) => observer.observe(item));
 document.documentElement.classList.add("motion-ready");
-const onPointerMove = (event) => {
-document.documentElement.style.setProperty("--pointer-x", `${event.clientX}px`);
-document.documentElement.style.setProperty("--pointer-y", `${event.clientY}px`);
-};
-if (window.matchMedia("(pointer: fine)").matches) window.addEventListener("pointermove", onPointerMove, { passive: true });
-return () => { observer.disconnect(); window.removeEventListener("pointermove", onPointerMove); document.documentElement.classList.remove("motion-ready"); };
+return () => { observer.disconnect(); document.documentElement.classList.remove("motion-ready"); };
 }, []);
 return <>
+  <FlyThrough3D />
+  <GenieScroll />
   <Navbar />
   <main>
     <Hero />
@@ -897,6 +908,7 @@ return <>
     <Contact />
   </main>
   <Footer />
-  <span className="cursor-mark" aria-hidden="true" />
+  <ParticleDisintegration />
+  <LiquidCursor />
 </>;
 }
