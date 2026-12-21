@@ -19,6 +19,9 @@ const GENIE_SELECTORS = [
   ".about-cap-grid",
   ".about-principles-layout",
   ".about-connect-grid",
+  ".services-catalog-layout",
+  ".services-flow-stage",
+  ".services-scope-grid",
 ].join(", ");
 
 function clamp(value, min, max) {

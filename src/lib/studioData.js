@@ -343,3 +343,175 @@ export const techCategories = [
 export const allUniqueTechCount = new Set(
   projects.flatMap((p) => p.technologies)
 ).size;
+
+export const studioServicesCatalog = [
+  {
+    number: "01",
+    id: "web-dev",
+    category: "Web & 3D",
+    title: "Custom Web Development",
+    tagline: "Fast, scalable web apps, SaaS platforms & portals built from scratch.",
+    description:
+      "We engineer production-grade websites, multi-tenant SaaS products, booking engines, e-commerce storefronts, and internal dashboards tailored around your exact business logic.",
+    deliverables: [
+      "Next.js & React full-stack web apps",
+      "Role-based admin & customer portals",
+      "High-converting landing pages & SEO",
+      "PostgreSQL, Supabase & secure APIs",
+    ],
+    stack: ["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Tailwind CSS"],
+    turnaround: "2–6 Weeks",
+    metric: "99+ Lighthouse Speed",
+  },
+  {
+    number: "02",
+    id: "3d-motion",
+    category: "Web & 3D",
+    title: "3D Studio & Spatial Motion",
+    tagline: "Interactive 3D scenes, particle physics, scroll choreography & studio audio.",
+    description:
+      "Stand out from flat templates. As a 3D digital studio, we craft immersive spatial fly-throughs, interactive 3D product cards, liquid cursors, particle disintegration, and sound-reactive UI.",
+    deliverables: [
+      "3D page fly-through & parallax depth",
+      "Interactive 3D product & art showcases",
+      "Custom shaders, particles & genie scroll",
+      "Tactile Web Audio motion feedback",
+    ],
+    stack: ["Canvas 3D", "CSS 3D", "SVG Filters", "Web Audio API", "60fps RAF"],
+    turnaround: "1–3 Weeks",
+    metric: "60fps Fluid Motion",
+  },
+  {
+    number: "03",
+    id: "whatsapp",
+    category: "WhatsApp & Automation",
+    title: "WhatsApp Business Automation",
+    tagline: "Turn WhatsApp into an automated 24/7 booking, sales & support engine.",
+    description:
+      "Connect the official WhatsApp Business Cloud API directly to your website, inventory, and calendar so leads get instant replies, invoices, reminders, and human handoff when needed.",
+    deliverables: [
+      "Automated lead capture & qualification",
+      "Appointment booking & order tracking",
+      "Instant PDF quotes, receipts & alerts",
+      "CRM, Google Sheets & webhook sync",
+    ],
+    stack: ["WhatsApp Cloud API", "Node.js", "Webhooks", "Supabase", "FastAPI"],
+    turnaround: "1–2 Weeks",
+    metric: "24/7 Instant Reply",
+  },
+  {
+    number: "04",
+    id: "instagram",
+    category: "Social & Growth",
+    title: "Instagram Growth & DM Systems",
+    tagline: "Scroll-stopping 3D motion visuals paired with automated DM lead funnels.",
+    description:
+      "We combine high-craft brand visuals, animated reels/launch assets, and Instagram DM automation so every comment, story reply, or ad click flows straight into qualified conversations.",
+    deliverables: [
+      "Comment & Story-reply DM triggers",
+      "3D motion launch reels & brand kits",
+      "Link-in-bio microsites & lead capture",
+      "Creator & campaign analytics tracking",
+    ],
+    stack: ["Instagram Graph API", "3D Motion", "Next.js", "Automated Funnels"],
+    turnaround: "1–3 Weeks",
+    metric: "3× Faster Lead Capture",
+  },
+  {
+    number: "05",
+    id: "automation",
+    category: "WhatsApp & Automation",
+    title: "End-to-End Business Automation",
+    tagline: "Connect spreadsheets, payments, emails & ops into one hands-free pipeline.",
+    description:
+      "Eliminate copy-paste busywork across your team. We wire together forms, billing, payroll, notifications, and reporting so repetitive tasks happen reliably in the background.",
+    deliverables: [
+      "Automated invoicing & PDF generation",
+      "Multi-channel email & push alerts",
+      "Inventory, shift & attendance sync",
+      "Custom API bridges & cron pipelines",
+    ],
+    stack: ["Edge Functions", "Python", "REST / Webhooks", "PostgreSQL"],
+    turnaround: "1–3 Weeks",
+    metric: "15+ Hrs Saved / Week",
+  },
+  {
+    number: "06",
+    id: "ai-systems",
+    category: "AI Systems",
+    title: "Applied AI & Vision Systems",
+    tagline: "RAG knowledge assistants, biometric vision & intelligent workflow agents.",
+    description:
+      "Put practical AI inside the tools your team actually uses — from document search with source citations to contactless facial attendance and automated cover/image recognition.",
+    deliverables: [
+      "Enterprise RAG chat with citations",
+      "Facial biometric & vision pipelines",
+      "AI lead scoring & smart triage",
+      "Role-based data isolation & guardrails",
+    ],
+    stack: ["LangGraph", "pgvector", "TensorFlow.js", "RetinaFace", "Groq"],
+    turnaround: "3–6 Weeks",
+    metric: "Verified Citations",
+  },
+  {
+    number: "07",
+    id: "ui-ux",
+    category: "Web & 3D",
+    title: "Brand Systems & UI/UX Design",
+    tagline: "Sharp editorial interfaces, design systems & interactive prototypes.",
+    description:
+      "Every product we build starts with clarity. We craft cohesive typography, color systems, responsive layouts, and micro-interactions that feel effortless on desktop and mobile.",
+    deliverables: [
+      "Complete design system & tokens",
+      "Mobile-first responsive interfaces",
+      "Interactive clickable prototypes",
+      "Accessibility & RTL language support",
+    ],
+    stack: ["Design Tokens", "CSS Architecture", "RTL Systems", "Prototyping"],
+    turnaround: "1–2 Weeks",
+    metric: "Pixel-True Delivery",
+  },
+];
+
+export const automationFlows = [
+  {
+    id: "insta-to-whatsapp",
+    badge: "FLOW 01 · SOCIAL TO SALES",
+    title: "Instagram Reel → Auto DM → WhatsApp Booking",
+    summary:
+      "A prospect comments or replies on your Instagram Reel. Within seconds, an automated DM sends your interactive microsite, captures their details, and confirms their slot on WhatsApp.",
+    nodes: [
+      { step: "01", channel: "INSTAGRAM", action: "User comments 'DEMO' on Reel or Story" },
+      { step: "02", channel: "AUTO DM", action: "Instant branded reply + quick-pick link" },
+      { step: "03", channel: "WHATSAPP", action: "Calendar slot confirmed + reminder queued" },
+      { step: "04", channel: "DASHBOARD", action: "Lead synced to Peramedia CRM & team notified" },
+    ],
+  },
+  {
+    id: "web-to-ops",
+    badge: "FLOW 02 · WEB TO OPERATIONS",
+    title: "3D Website Inquiry → AI Triage → Instant Proposal",
+    summary:
+      "When a client submits a project on your custom web app, AI summarizes the scope, generates a PDF brief, notifies your team on WhatsApp, and sends a branded confirmation email.",
+    nodes: [
+      { step: "01", channel: "3D WEB APP", action: "Client picks scope & submits inquiry" },
+      { step: "02", channel: "AI TRIAGE", action: "Scope tagged, estimated & summarized" },
+      { step: "03", channel: "WHATSAPP ALERT", action: "Founder gets instant summary on phone" },
+      { step: "04", channel: "CLIENT EMAIL", action: "Branded confirmation + next-steps sent" },
+    ],
+  },
+  {
+    id: "ecommerce-sync",
+    badge: "FLOW 03 · COMMERCE & SUPPORT",
+    title: "Storefront Order → WhatsApp Updates → Repeat Buy",
+    summary:
+      "Every online order automatically triggers WhatsApp order confirmations, live dispatch tracking, invoice PDFs, and smart post-delivery feedback prompts.",
+    nodes: [
+      { step: "01", channel: "STOREFRONT", action: "Order placed via custom checkout" },
+      { step: "02", channel: "WHATSAPP", action: "Order receipt & invoice PDF delivered" },
+      { step: "03", channel: "LOGISTICS", action: "Dispatch & tracking updates pushed live" },
+      { step: "04", channel: "RETENTION", action: "Automated reorder & review follow-up" },
+    ],
+  },
+];
+

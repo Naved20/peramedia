@@ -39,6 +39,14 @@ export function Navbar({ currentPage = "home" }) {
     }
   };
 
+  const handleServicesClick = (e) => {
+    closeMenu();
+    if (currentPage === "services") {
+      e.preventDefault();
+      scrollToTopInstant();
+    }
+  };
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 30);
@@ -70,7 +78,14 @@ export function Navbar({ currentPage = "home" }) {
         >
           Home
         </Link>
-        <Link href={`${homePrefix}#services`}>Services</Link>
+        <Link
+          href="/services"
+          onClick={handleServicesClick}
+          className={currentPage === "services" ? "is-nav-active" : undefined}
+          aria-current={currentPage === "services" ? "page" : undefined}
+        >
+          Services
+        </Link>
         <Link href={`${homePrefix}#process`}>Process</Link>
         <Link
           href="/about"
@@ -103,7 +118,11 @@ export function Navbar({ currentPage = "home" }) {
         >
           Home <Arrow diagonal />
         </Link>
-        <Link href={`${homePrefix}#services`} onClick={closeMenu}>
+        <Link
+          href="/services"
+          onClick={handleServicesClick}
+          aria-current={currentPage === "services" ? "page" : undefined}
+        >
           Services <Arrow diagonal />
         </Link>
         <Link href={`${homePrefix}#process`} onClick={closeMenu}>
@@ -151,7 +170,9 @@ export function Footer({ currentPage = "home" }) {
           <div>
             <span className="footer-label">EXPLORE</span>
             <Link href={`${homePrefix}#work`}>Work</Link>
-            <Link href={`${homePrefix}#services`}>Services</Link>
+            <Link href="/services" aria-current={currentPage === "services" ? "page" : undefined}>
+              Services
+            </Link>
             <Link href={`${homePrefix}#process`}>Process</Link>
             <Link href="/about" aria-current={currentPage === "about" ? "page" : undefined}>
               About

@@ -7,6 +7,7 @@ import FlyThrough3D from "@/components/FlyThrough3D";
 import GenieScroll from "@/components/GenieScroll";
 import LiquidCursor from "@/components/LiquidCursor";
 import ParticleDisintegration from "@/components/ParticleDisintegration";
+import SoundEngine from "@/components/SoundEngine";
 import { Arrow, Footer, Navbar } from "@/components/SiteChrome";
 
 const services = [
@@ -825,5 +826,6 @@ return <>
   <Footer />
   <ParticleDisintegration />
   <LiquidCursor />
+  <SoundEngine />
 </>;
 }

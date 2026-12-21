@@ -7,6 +7,7 @@ import FlyThrough3D from "@/components/FlyThrough3D";
 import GenieScroll from "@/components/GenieScroll";
 import LiquidCursor from "@/components/LiquidCursor";
 import ParticleDisintegration from "@/components/ParticleDisintegration";
+import SoundEngine from "@/components/SoundEngine";
 import { Arrow, Footer, Navbar } from "@/components/SiteChrome";
 import {
   allUniqueTechCount,
@@ -175,6 +176,29 @@ const STUDIO_ARTWORKS = [
   },
 ];
 
+const ANIM_VARIANT_COUNT = 6;
+
+function pickAlternatingArtIndex(currentIndex) {
+  const current = STUDIO_ARTWORKS[currentIndex];
+  const isCurrentWide = current.width / current.height >= 0.85;
+  const oppositePool = STUDIO_ARTWORKS.map((art, idx) => ({ art, idx })).filter(
+    ({ art, idx }) =>
+      idx !== currentIndex && (isCurrentWide ? art.width / art.height < 0.85 : art.width / art.height >= 0.85)
+  );
+  const pool = oppositePool.length
+    ? oppositePool
+    : STUDIO_ARTWORKS.map((art, idx) => ({ art, idx })).filter(({ idx }) => idx !== currentIndex);
+  return pool[Math.floor(Math.random() * pool.length)].idx;
+}
+
+function pickNextAnimVariant(prevVariant) {
+  const candidates = [];
+  for (let i = 0; i < ANIM_VARIANT_COUNT; i++) {
+    if (i !== prevVariant) candidates.push(i);
+  }
+  return candidates[Math.floor(Math.random() * candidates.length)];
+}
+
 function CountUp({ target, suffix = "", pad = 0 }) {
   const ref = useRef(null);
   const formattedTarget = pad ? String(target).padStart(pad, "0") : String(target);
@@ -262,9 +286,60 @@ export default function AboutExperience() {
   const [activeFilter, setActiveFilter] = useState("All");
   const [activeTechGroup, setActiveTechGroup] = useState("All");
   const [activeMilestone, setActiveMilestone] = useState(0);
-  const [activeArtwork, setActiveArtwork] = useState(0);
+  const [activeArtwork, setActiveArtwork] = useState(() => {
+    const firstWide = STUDIO_ARTWORKS.findIndex((art) => art.width / art.height >= 0.85);
+    return firstWide >= 0 ? firstWide : 0;
+  });
   const [artSwitching, setArtSwitching] = useState(false);
+  const [artAnimVariant, setArtAnimVariant] = useState(0);
+  const artPausedRef = useRef(false);
+  const artTimerRef = useRef(null);
   const currentArt = STUDIO_ARTWORKS[activeArtwork];
+
+  const triggerArtworkChange = (nextIndex, withParticles = true) => {
+    setActiveArtwork(nextIndex);
+    setArtAnimVariant((prev) => pickNextAnimVariant(prev));
+    setArtSwitching(false);
+    requestAnimationFrame(() => {
+      setArtSwitching(true);
+    });
+    if (artTimerRef.current) window.clearTimeout(artTimerRef.current);
+    artTimerRef.current = window.setTimeout(() => setArtSwitching(false), 620);
+
+    if (withParticles) {
+      const angle = Math.random() * Math.PI * 2;
+      window.dispatchEvent(
+        new CustomEvent("peramedia:disintegrate", {
+          detail: {
+            selector: ".about-hero-art-frame",
+            dirX: Math.cos(angle) * 1.15,
+            dirY: Math.sin(angle) * 1.15 - 0.35,
+          },
+        })
+      );
+    }
+  };
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const interval = window.setInterval(() => {
+      if (artPausedRef.current) return;
+      setActiveArtwork((prev) => {
+        const next = pickAlternatingArtIndex(prev);
+        setArtAnimVariant((v) => pickNextAnimVariant(v));
+        setArtSwitching(false);
+        requestAnimationFrame(() => setArtSwitching(true));
+        if (artTimerRef.current) window.clearTimeout(artTimerRef.current);
+        artTimerRef.current = window.setTimeout(() => setArtSwitching(false), 620);
+        return next;
+      });
+    }, 3800);
+
+    return () => {
+      window.clearInterval(interval);
+      if (artTimerRef.current) window.clearTimeout(artTimerRef.current);
+    };
+  }, []);
 
   const filteredProjects = useMemo(() => {
     if (activeFilter === "All") return projects;
@@ -398,10 +473,29 @@ export default function AboutExperience() {
                 </div>
               </div>
 
-              <div className="about-hero-art-panel">
+              <div
+                className="about-hero-art-panel"
+                onMouseEnter={() => {
+                  artPausedRef.current = true;
+                }}
+                onMouseLeave={() => {
+                  artPausedRef.current = false;
+                }}
+              >
                 <div
                   className={`about-hero-art-frame${artSwitching ? " is-art-switching" : ""}`}
-                  title="Click to disintegrate"
+                  data-art-anim={artAnimVariant}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => triggerArtworkChange(pickAlternatingArtIndex(activeArtwork), true)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      triggerArtworkChange(pickAlternatingArtIndex(activeArtwork), true);
+                    }
+                  }}
+                  aria-label={`${currentArt.title} — click to switch to next artwork`}
+                  title="Click to switch & dissolve"
                 >
                   <div className="about-art-top">
                     <span>
@@ -430,7 +524,7 @@ export default function AboutExperience() {
                   </div>
                   <div className="about-art-foot">
                     <span>{currentArt.width}×{currentArt.height}</span>
-                    <span>CLICK ART ✳</span>
+                    <span>CLICK TO NEXT ✳</span>
                   </div>
                 </div>
 
@@ -443,15 +537,11 @@ export default function AboutExperience() {
                       aria-selected={activeArtwork === index}
                       className={activeArtwork === index ? "is-active" : undefined}
                       onClick={() => {
-                        if (index === activeArtwork) return;
-                        setArtSwitching(true);
-                        setActiveArtwork(index);
-                        window.dispatchEvent(
-                          new CustomEvent("peramedia:disintegrate", {
-                            detail: { selector: ".about-hero-art-frame" },
-                          })
-                        );
-                        window.setTimeout(() => setArtSwitching(false), 520);
+                        if (index === activeArtwork) {
+                          triggerArtworkChange(pickAlternatingArtIndex(index), true);
+                          return;
+                        }
+                        triggerArtworkChange(index, true);
                       }}
                     >
                       {art.code} {art.label}
@@ -881,6 +971,7 @@ export default function AboutExperience() {
       <Footer currentPage="about" />
       <ParticleDisintegration />
       <LiquidCursor />
+      <SoundEngine />
     </>
   );
 }

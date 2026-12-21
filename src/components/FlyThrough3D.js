@@ -83,7 +83,7 @@ export default function FlyThrough3D() {
     // Interactive 3D tilt cards for previews & brand mark
     const tiltTargets = Array.from(
       document.querySelectorAll(
-        ".project-visual, .service-preview, .about-mark, .about-stack-panel, .about-hero-art-frame"
+        ".project-visual, .service-preview, .about-mark, .about-stack-panel, .about-hero-art-frame, .services-stage-card, .services-blueprint-panel, .services-scope-summary"
       )
     );
     const tiltCleanups = tiltTargets.map((el) => {
@@ -92,7 +92,9 @@ export default function FlyThrough3D() {
         const rect = el.getBoundingClientRect();
         const px = (e.clientX - rect.left) / rect.width - 0.5;
         const py = (e.clientY - rect.top) / rect.height - 0.5;
-        const isArt = el.classList.contains("about-hero-art-frame");
+        const isArt =
+          el.classList.contains("about-hero-art-frame") ||
+          el.classList.contains("services-stage-card");
         const multX = isArt ? 16 : 10;
         const multY = isArt ? 18 : 12;
         el.style.setProperty("--tilt-rx", `${(-py * multX).toFixed(2)}deg`);
@@ -116,7 +118,7 @@ export default function FlyThrough3D() {
       };
     });
 
-    const hero = document.querySelector(".hero, .about-page-hero");
+    const hero = document.querySelector(".hero, .about-page-hero, .services-hero");
     const heroInner = document.querySelector(".hero-inner");
     const heroArt = document.querySelector(".hero-backdrop-art");
     const ctaOrbit = document.querySelector(".cta-orbit");

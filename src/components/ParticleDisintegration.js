@@ -37,7 +37,9 @@ function pickPalette(el) {
   if (!el) return LIGHT_PALETTE;
   if (el.classList.contains("about-mark")) return ACCENT_PALETTE;
   if (
-    el.closest(".marquee, .big-cta, .footer, .about-metrics-band, .about-connect") ||
+    el.closest(
+      ".marquee, .big-cta, .footer, .about-metrics-band, .about-connect, .services-stage-card, .services-scope-summary"
+    ) ||
     el.classList.contains("button-dark")
   ) {
     return DARK_PALETTE;
@@ -179,7 +181,7 @@ export default function ParticleDisintegration() {
 
       // Crisp particle burst on interactive buttons / links / service rows
       const burstEl = target.closest(
-        ".button, .nav-cta, .project-open, .service-row, .project-actions a, .about-filter-pill, .about-cap-card, .about-copy-btn"
+        ".button, .nav-cta, .project-open, .service-row, .project-actions a, .about-filter-pill, .about-cap-card, .about-copy-btn, .services-catalog-card, .services-scope-chip"
       );
       if (burstEl) {
         const rect = burstEl.getBoundingClientRect();
@@ -205,9 +207,11 @@ export default function ParticleDisintegration() {
       if (!el) return;
       const rect = el.getBoundingClientRect();
       if (rect.bottom < 0 || rect.top > height) return;
+      const dirX = typeof e.detail?.dirX === "number" ? e.detail.dirX : 0.85;
+      const dirY = typeof e.detail?.dirY === "number" ? e.detail.dirY : -0.6;
       spawnParticles(rect, 95, pickPalette(el), {
-        dirX: 0.85,
-        dirY: -0.6,
+        dirX,
+        dirY,
         spread: 2.2,
         sizeMin: 1.4,
         sizeMax: 3.8,

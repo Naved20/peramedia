@@ -52,12 +52,12 @@ export default function LiquidCursor() {
       if (!el) return;
       isDark = Boolean(
         el.closest(
-          ".marquee, .big-cta, .footer, .button-dark, .about-metrics-band, .about-connect, .about-year-card, .about-filter-pill.is-active, .nav-cta:hover"
+          ".marquee, .big-cta, .footer, .button-dark, .about-metrics-band, .about-connect, .about-year-card, .about-filter-pill.is-active, .services-stage-card, .services-scope-summary, .sound-toggle:not(.is-muted), .nav-cta:hover"
         )
       );
       isInteractive = Boolean(
         el.closest(
-          "a, button, summary, input, select, textarea, .service-row, .project-visual, .about-mark, .problem-row, .about-timeline-row, .about-cap-card, .about-connect-card, .about-hero-art-frame"
+          "a, button, summary, input, select, textarea, .service-row, .project-visual, .about-mark, .problem-row, .about-timeline-row, .about-cap-card, .about-connect-card, .about-hero-art-frame, .services-stage-card, .services-catalog-card, .services-flow-node"
         )
       );
       isHidden = Boolean(el.closest("input, textarea, select"));
