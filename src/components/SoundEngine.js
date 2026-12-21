@@ -23,6 +23,8 @@ const INTERACTIVE_SELECTOR = [
   ".process-chapter",
   ".process-cadence-day",
   ".process-gate-item",
+  ".contact-wa-card",
+  ".contact-channel-card",
 ].join(", ");
 
 export default function SoundEngine() {

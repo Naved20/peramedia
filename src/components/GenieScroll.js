@@ -25,6 +25,7 @@ const GENIE_SELECTORS = [
   ".process-contrast-table",
   ".process-cadence-grid",
   ".process-readiness-box",
+  ".contact-page-grid",
 ].join(", ");
 
 function clamp(value, min, max) {

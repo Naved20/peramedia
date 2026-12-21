@@ -44,10 +44,27 @@ export async function POST(request) {
     return Response.json({ error: "This submission could not be accepted." }, { status: 400 });
   }
 
-  const { name, email, company = "", website = "", projectType = "", budget = "", message } = inquiry;
+  const {
+    name,
+    email = "",
+    phone = "",
+    company = "",
+    website = "",
+    projectType = "",
+    budget = "",
+    message,
+  } = inquiry;
+  const cleanEmail = typeof email === "string" ? email.trim() : "";
+  const cleanPhone = typeof phone === "string" ? phone.trim() : "";
+  const phoneDigits = cleanPhone.replace(/\D/g, "");
+
   if (
     !isText(name, 100) || !name.trim() ||
-    !isText(email, 254) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
+    !isText(email, 254) ||
+    !isText(phone, 40) ||
+    (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) ||
+    (cleanPhone && phoneDigits.length < 7) ||
+    (!cleanEmail && !cleanPhone) ||
     !isText(company, 160) ||
     !isText(website, 2048) ||
     !isText(projectType, 80) ||
@@ -56,7 +73,7 @@ export async function POST(request) {
     (projectType && !projectTypes.has(projectType)) ||
     (budget && !budgets.has(budget))
   ) {
-    return Response.json({ error: "Please check the inquiry fields and try again." }, { status: 400 });
+    return Response.json({ error: "Please check your name, phone number, and query and try again." }, { status: 400 });
   }
 
   if (website.trim()) {
@@ -81,16 +98,16 @@ export async function POST(request) {
   }
 
   const cleanName = name.trim().replace(/[\r\n]/g, " ");
-  const cleanEmail = email.trim();
   const summary = [
     `Name: ${cleanName}`,
-    `Email: ${cleanEmail}`,
+    `Phone: ${cleanPhone || "Not provided"}`,
+    `Email: ${cleanEmail || "Not provided"}`,
     `Company: ${company.trim() || "Not provided"}`,
     `Website: ${website.trim() || "Not provided"}`,
     `Project type: ${projectType || "Not selected"}`,
     `Budget: ${budget || "Not selected"}`,
     "",
-    "Project details:",
+    "Query / Project details:",
     message.trim(),
   ].join("\n");
 
@@ -107,31 +124,38 @@ export async function POST(request) {
     },
   });
 
-  const results = await Promise.allSettled([
+  const emailJobs = [
     transporter.sendMail({
       from: { name: "Peramedia", address: senderEmail },
       to: inquiryRecipient,
-      replyTo: { name: cleanName, address: cleanEmail },
-      subject: `New project inquiry from ${cleanName}`,
+      ...(cleanEmail ? { replyTo: { name: cleanName, address: cleanEmail } } : {}),
+      subject: `New inquiry from ${cleanName}${cleanPhone ? ` (${cleanPhone})` : ""}`,
       text: summary,
     }),
-    transporter.sendMail({
-      from: { name: "Peramedia", address: senderEmail },
-      to: cleanEmail,
-      subject: "We received your Peramedia project inquiry",
-      text: [
-        `Hi ${cleanName},`,
-        "",
-        "Thanks for getting in touch with Peramedia. We received your project inquiry and will usually reply within two business days.",
-        "",
-        "Here is a copy of what you sent:",
-        "",
-        summary,
-        "",
-        "— Peramedia",
-      ].join("\n"),
-    }),
-  ]);
+  ];
+
+  if (cleanEmail) {
+    emailJobs.push(
+      transporter.sendMail({
+        from: { name: "Peramedia", address: senderEmail },
+        to: cleanEmail,
+        subject: "We received your Peramedia inquiry",
+        text: [
+          `Hi ${cleanName},`,
+          "",
+          "Thanks for getting in touch with Peramedia. We received your inquiry and will usually reply within two business days.",
+          "",
+          "Here is a copy of what you sent:",
+          "",
+          summary,
+          "",
+          "— Peramedia",
+        ].join("\n"),
+      })
+    );
+  }
+
+  const results = await Promise.allSettled(emailJobs);
   const failures = results.filter((result) => result.status === "rejected");
   if (failures.length) {
     console.error(

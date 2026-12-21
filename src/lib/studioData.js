@@ -4,8 +4,8 @@ export const studioInfo = {
   tagline: "Independent digital product studio building practical software for ambitious businesses.",
   location: "Bengaluru, India",
   email: "peramidea0@gmail.com",
-  // Set your official phone number here (e.g., "+91 98765 43210") to enable direct tel: calls & copy button.
-  phone: "",
+  // Official studio phone & WhatsApp number
+  phone: "+91 88785 02349",
   github: "https://github.com",
   linkedin: "https://www.linkedin.com",
   availability: "Open for new projects · 2026",

@@ -55,6 +55,14 @@ export function Navbar({ currentPage = "home" }) {
     }
   };
 
+  const handleContactClick = (e) => {
+    closeMenu();
+    if (currentPage === "contact") {
+      e.preventDefault();
+      scrollToTopInstant();
+    }
+  };
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 30);
@@ -110,9 +118,16 @@ export function Navbar({ currentPage = "home" }) {
         >
           About
         </Link>
-        <Link href={`${homePrefix}#contact`}>Contact</Link>
+        <Link
+          href="/contact"
+          onClick={handleContactClick}
+          className={currentPage === "contact" ? "is-nav-active" : undefined}
+          aria-current={currentPage === "contact" ? "page" : undefined}
+        >
+          Contact
+        </Link>
       </nav>
-      <Link className="nav-cta" href={`${homePrefix}#contact`}>
+      <Link className="nav-cta" href="/contact" onClick={handleContactClick}>
         Start a project <Arrow diagonal />
       </Link>
       <button
@@ -154,7 +169,11 @@ export function Navbar({ currentPage = "home" }) {
         >
           About <Arrow diagonal />
         </Link>
-        <Link href={`${homePrefix}#contact`} onClick={closeMenu}>
+        <Link
+          href="/contact"
+          onClick={handleContactClick}
+          aria-current={currentPage === "contact" ? "page" : undefined}
+        >
           Contact <Arrow diagonal />
         </Link>
         <p>SOFTWARE STUDIO, Bengaluru</p>
@@ -198,7 +217,9 @@ export function Footer({ currentPage = "home" }) {
             <Link href="/about" aria-current={currentPage === "about" ? "page" : undefined}>
               About
             </Link>
-            <Link href={`${homePrefix}#contact`}>Contact</Link>
+            <Link href="/contact" aria-current={currentPage === "contact" ? "page" : undefined}>
+              Contact
+            </Link>
           </div>
           <div>
             <span className="footer-label">ELSEWHERE</span>
