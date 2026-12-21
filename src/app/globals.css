@@ -4968,7 +4968,7 @@ main {
 
 .services-stage-modes {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 5px;
 }
 
@@ -7117,5 +7117,229 @@ main {
 @media (prefers-reduced-motion: reduce) {
   .home-section-dock {
     display: none !important;
+  }
+}
+
+/* === Cross-Site Mobile View Polish (All 5 Pages) === */
+@media (max-width: 760px) {
+  /* Global chrome: keep footer clear of floating SOUND + HAPTIC pill */
+  .footer {
+    padding-bottom: 58px;
+  }
+
+  /* Home (/): Before/After row & note wrapping + live iframe preview */
+  .problem-note {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .problem-row:hover .problem-after,
+  .problem-row.is-transformed .problem-after {
+    padding: 3px 6px;
+  }
+
+  .project-visual-live {
+    padding: 38px 10px 32px;
+  }
+
+  .project-actions {
+    gap: 8px;
+  }
+
+  .project-action-btn {
+    min-height: 36px;
+    font-size: 10px;
+  }
+
+  /* About (/about): Hero lockup, art showcase & jump strip */
+  .about-hero-art-panel {
+    align-items: center;
+  }
+
+  .about-hero-art-frame {
+    width: 100%;
+    padding: 10px 10px 8px;
+  }
+
+  .about-art-media {
+    width: min(100%, calc(clamp(240px, 42vh, 340px) * var(--art-ratio, 0.5625)));
+    margin: 8px auto;
+  }
+
+  .about-jump-strip {
+    margin-top: 28px;
+    gap: 10px 16px;
+    font-size: 8px;
+  }
+
+  .about-work-card {
+    padding: 20px 16px;
+  }
+
+  .about-stack-panel {
+    padding: 16px;
+  }
+
+  /* Services (/services): Keep 16:9 stage crisp & 6 mode buttons readable */
+  .services-hero-copy h1 {
+    font-size: clamp(38px, 10.5vw, 52px);
+    margin: 18px 0;
+  }
+
+  .services-stage-card {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .services-stage-core {
+    min-height: 195px;
+    aspect-ratio: 16 / 9;
+  }
+
+  .services-stage-cube {
+    padding: 14px;
+    gap: 4px;
+  }
+
+  .services-stage-cube strong {
+    font-size: 17px;
+  }
+
+  .services-stage-modes button {
+    font-size: 7px;
+    padding: 7px 2px;
+    letter-spacing: .04em;
+  }
+
+  .services-catalog-section,
+  .services-scope-section {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  .services-automation-lab {
+    padding: 72px 0;
+  }
+
+  .services-blueprint-foot {
+    flex-wrap: wrap;
+  }
+
+  /* Process (/process): Kinetic bar, sticky terminal console & checklist */
+  .process-hero-title {
+    font-size: clamp(38px, 10.4vw, 52px);
+    margin: 20px 0 28px;
+  }
+
+  .process-kinetic-bar {
+    gap: 10px;
+  }
+
+  .process-kinetic-step {
+    padding: 12px 10px 10px;
+  }
+
+  .process-kinetic-step strong {
+    font-size: 18px;
+  }
+
+  .process-chamber {
+    padding-top: 20px;
+    padding-bottom: 76px;
+  }
+
+  .process-chapter h2 {
+    font-size: 30px;
+  }
+
+  .process-terminal {
+    padding: 18px 14px;
+    gap: 16px;
+  }
+
+  .process-progress-ring {
+    margin-inline: auto;
+  }
+
+  .process-terminal-console {
+    padding: 12px;
+    font-size: 9.5px;
+    overflow-x: auto;
+  }
+
+  .process-contrast {
+    padding: 72px 0 78px;
+  }
+
+  .process-contrast-row {
+    gap: 8px;
+    padding: 18px 4px;
+  }
+
+  .process-cadence {
+    padding-top: 76px;
+    padding-bottom: 72px;
+  }
+
+  .process-readiness {
+    padding-bottom: 78px;
+  }
+
+  .process-gate-item {
+    padding: 12px;
+    font-size: 12px;
+    gap: 10px;
+  }
+
+  /* Contact (/contact): Tight mobile hero + full-width phone dropdown */
+  .contact-page-hero {
+    min-height: auto;
+    padding-top: 28px;
+    padding-bottom: 64px;
+  }
+
+  .contact-page-left h1 {
+    font-size: clamp(38px, 10.8vw, 52px);
+    margin: 16px 0 14px;
+  }
+
+  .contact-wa-card {
+    padding: 18px;
+  }
+
+  .contact-wa-card strong {
+    font-size: 19px;
+  }
+
+  .peramedia-phone-input .react-international-phone-country-selector-dropdown {
+    max-width: calc(100vw - 44px);
+  }
+
+  .contact-form-foot {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 420px) {
+  .about-hero-headline-row {
+    gap: 10px;
+  }
+
+  .about-hero-started {
+    font-size: clamp(34px, 10.2vw, 44px);
+  }
+
+  .about-hero-mark.about-year-card {
+    width: 78px;
+  }
+
+  .process-kinetic-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .services-stage-modes {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

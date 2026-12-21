@@ -63,6 +63,15 @@ const HERO_MODES = [
   },
   {
     code: "05",
+    label: "CHATBOT",
+    title: "Custom AI Chatbots",
+    stat: "24/7 · Web · WhatsApp · RAG",
+    src: "/service-chatbot.jpg",
+    width: 1344,
+    height: 756,
+  },
+  {
+    code: "06",
     label: "AI",
     title: "Applied AI & Ops",
     stat: "RAG · Vision · Workflows",
@@ -249,7 +258,7 @@ export default function ServicesExperience() {
                 >
                   <div className="services-stage-top">
                     <span>
-                      <i className="status-dot" /> 3D STUDIO ENGINE · {currentMode.code} / 05
+                      <i className="status-dot" /> 3D STUDIO ENGINE · {currentMode.code} / {String(HERO_MODES.length).padStart(2, "0")}
                     </span>
                     <span>CLICK TO SWITCH ✳</span>
                   </div>
@@ -316,7 +325,7 @@ export default function ServicesExperience() {
                     Build your scope <Arrow diagonal />
                   </a>
                   <a className="text-link" href="#catalog">
-                    Explore 07 capabilities <Arrow />
+                    Explore 08 capabilities <Arrow />
                   </a>
                 </div>
               </div>
@@ -344,6 +353,7 @@ export default function ServicesExperience() {
                   "3D MOTION",
                   "INSTAGRAM SYSTEMS",
                   "WHATSAPP BOTS",
+                  "AI CHATBOTS",
                   "AUTOMATION",
                   "APPLIED AI",
                 ].map((word, idx, arr) => (

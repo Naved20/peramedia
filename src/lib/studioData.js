@@ -25,6 +25,7 @@ export const services = [
   ["05", "E-commerce systems", "A more considered way to discover, buy, and come back for more."],
   ["06", "Business automation", "Connect your tools and give repetitive work back to your team."],
   ["07", "AI-powered tools", "Put useful intelligence inside the processes your business relies on."],
+  ["08", "Custom AI chatbots", "24/7 website, WhatsApp, and Instagram chatbots that answer, qualify leads, and book calls."],
 ];
 
 export const projects = [
@@ -470,6 +471,24 @@ export const studioServicesCatalog = [
     stack: ["Design Tokens", "CSS Architecture", "RTL Systems", "Prototyping"],
     turnaround: "1–2 Weeks",
     metric: "Pixel-True Delivery",
+  },
+  {
+    number: "08",
+    id: "chatbots",
+    category: "AI Systems",
+    title: "Custom Chatbots & AI Agents",
+    tagline: "Smart conversational bots for websites, WhatsApp & Instagram that convert 24/7.",
+    description:
+      "We design and train custom chatbots tailored to your business — answering customer questions from your docs, qualifying leads, booking appointments, and handing off to humans smoothly.",
+    deliverables: [
+      "Website AI chat widgets & lead capture",
+      "WhatsApp & Instagram DM conversational bots",
+      "Knowledge-base (RAG) trained support agents",
+      "CRM sync, booking & human handoff triggers",
+    ],
+    stack: ["Next.js", "LangGraph", "WhatsApp Cloud API", "Groq", "pgvector"],
+    turnaround: "1–3 Weeks",
+    metric: "24/7 Instant Support",
   },
 ];
 

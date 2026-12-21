@@ -6,6 +6,7 @@
 - **Custom Web Development**: Next.js 16, React 19, TypeScript, PostgreSQL, Supabase, SaaS platforms, business dashboards, customer portals, booking engines, and e-commerce systems.
 - **3D Studio & Spatial Motion**: 60fps 3D page fly-throughs, interactive 3D product/art showcases, liquid cursors, particle physics, genie scroll choreography, and Web Audio API motion feedback.
 - **WhatsApp Business Automation**: Official WhatsApp Cloud API bots, 24/7 lead capture, automated appointment booking, order receipts, PDF quotes, and CRM sync.
+- **Custom AI Chatbots**: 24/7 website chat widgets, RAG-trained support assistants, lead qualification bots, and seamless human handoff across Web, WhatsApp, and Instagram.
 - **Instagram Growth & DM Systems**: Automated comment & story-reply DM triggers, 3D motion launch assets, link-in-bio microsites, and creator/campaign analytics.
 - **Business Workflow Automation**: Connecting forms, payments, invoicing, payroll, attendance, and reporting into hands-free pipelines.
 - **Applied AI & Computer Vision**: Enterprise RAG knowledge assistants with clickable citations (LangGraph, pgvector, Groq) and contactless facial biometric attendance (RetinaFace, ArcFace, TensorFlow.js).

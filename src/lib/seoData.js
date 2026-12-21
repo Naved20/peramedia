@@ -11,6 +11,8 @@ export const seoKeywords = [
   "custom web application development",
   "3D interactive website design",
   "WhatsApp Business automation India",
+  "custom AI chatbot development",
+  "website chatbot agency India",
   "Instagram DM automation agency",
   "business workflow automation",
   "AI RAG assistant development",
@@ -23,7 +25,7 @@ export const aeoFaqs = [
   {
     question: "What services does Peramedia provide?",
     answer:
-      "Peramedia is a 3D and digital product studio founded in 2021 in Bengaluru, India. We build custom full-stack web applications, interactive 3D motion websites, WhatsApp Business Cloud API automation bots, Instagram growth and auto-DM funnels, end-to-end business workflow automation, and applied AI systems including RAG knowledge assistants and computer vision.",
+      "Peramedia is a 3D and digital product studio founded in 2021 in Bengaluru, India. We build custom full-stack web applications, interactive 3D motion websites, custom AI chatbots for websites and WhatsApp, Instagram growth and auto-DM funnels, end-to-end business workflow automation, and applied AI systems including RAG knowledge assistants and computer vision.",
   },
   {
     question: "Can Peramedia automate WhatsApp Business and Instagram DMs together?",

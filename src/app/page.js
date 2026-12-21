@@ -398,7 +398,7 @@ function Services() {
       <div className="service-preview">
         <div className="preview-top">
           <span>PERAMEDIA / CAPABILITIES</span>
-          <span>0{active + 1} — 07</span>
+          <span>0{active + 1} — 0{services.length}</span>
         </div>
         <InterfaceArt type={previewType} compact />
         <div className="preview-caption">
