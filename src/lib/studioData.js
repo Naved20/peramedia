@@ -1,6 +1,6 @@
 export const studioInfo = {
   name: "PERAMEDIA",
-  foundedYear: "2026",
+  foundedYear: "2021",
   tagline: "Independent digital product studio building practical software for ambitious businesses.",
   location: "Bengaluru, India",
   email: "peramidea0@gmail.com",
@@ -8,7 +8,7 @@ export const studioInfo = {
   phone: "+91 88785 02349",
   github: "https://github.com",
   linkedin: "https://www.linkedin.com",
-  availability: "Open for new projects · 2026",
+  availability: "Open for new projects · 2021",
   projectRepos: [
     { label: "FieldDesk (WES OneDesk)", url: "https://github.com/Naved20/wes-onedesk" },
     { label: "Presence (Face Flow Hub)", url: "https://github.com/hackerpsyco/face-flow-hub-95" },
@@ -261,7 +261,7 @@ export const problems = [
 
 export const studioTimeline = [
   {
-    phase: "2026 · DAY 01",
+    phase: "2021 · DAY 01",
     title: "Peramedia is born",
     summary:
       "Started with a simple belief: growing businesses deserve custom, reliable software without agency bloat, confusing jargon, or rigid templates.",

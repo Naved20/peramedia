@@ -233,7 +233,7 @@ export function Footer({ currentPage = "home" }) {
         </div>
       </div>
       <div className="footer-bottom section-wrap">
-        <span>© 2026 PERAMEDIA</span>
+        <span>© 2021 PERAMEDIA</span>
         <span>
           SOFTWARE THAT MOVES YOU FORWARD <b>↗</b>
         </span>

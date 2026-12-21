@@ -200,7 +200,7 @@ function InterfaceArt({ type, compact = false }) {
       </div>
       <div className="art-main">
         <div className="art-topline">
-          <span className="art-kicker">OVERVIEW / 2026</span>
+          <span className="art-kicker">OVERVIEW / 2021</span>
           <span className="art-dots">•••</span>
         </div>
         <div className="art-heading">{heading}</div>
@@ -430,7 +430,7 @@ function ProjectArt({ project }) {
       </div>
       <div className="project-visual-index">
         <span>VISUAL PREVIEW</span>
-        <span>2026</span>
+        <span>2021</span>
       </div>
     </div>
       ;
@@ -444,7 +444,7 @@ function ProjectArt({ project }) {
     <InterfaceArt type={project.type} />
     <div className="project-visual-index">
       <span>PRODUCT SYSTEMS</span>
-      <span>2026</span>
+      <span>2021</span>
     </div>
   </div>
     ;
@@ -513,7 +513,7 @@ function Work() {
       <Reveal>
         <p>Thoughtful systems for ambitious teams doing the work.</p>
       </Reveal>
-      <span className="work-index">STUDIO PROJECTS<br />2024 — 2026</span>
+      <span className="work-index">STUDIO PROJECTS<br />2021 — 2024</span>
     </div>
     <div className="project-grid">{projects.map((project, index) => project.liveDemo
       ? <FeaturedProject project={project} index={index} key={project.name} />

@@ -393,7 +393,7 @@ export default function AboutExperience() {
   }, []);
 
   const stats = [
-    { value: 2026, suffix: "", pad: 0, label: "YEAR FOUNDED", note: "Started fresh in 2026" },
+    { value: 2021, suffix: "", pad: 0, label: "YEAR FOUNDED", note: "Started fresh in 2021" },
     { value: projects.length, suffix: "", pad: 2, label: "PRODUCTS SHIPPED", note: "HRMS, AI, RAG & Web Apps" },
     { value: services.length, suffix: "", pad: 2, label: "CORE SERVICES", note: "Strategy to production" },
     { value: allUniqueTechCount, suffix: "+", pad: 0, label: "TECHNOLOGIES USED", note: "Modern full-stack & AI" },
@@ -413,7 +413,7 @@ export default function AboutExperience() {
             <div className="about-hero-layout">
               <div className="about-hero-left">
                 <p className="eyebrow">
-                  <span className="status-dot" /> 01 / ABOUT PERAMEDIA <b>·</b> EST. 2026
+                  <span className="status-dot" /> 01 / ABOUT PERAMEDIA <b>·</b> EST. 2021
                 </p>
 
                 <div className="about-hero-stage">
@@ -424,19 +424,19 @@ export default function AboutExperience() {
                       className="about-mark about-hero-mark about-year-card"
                       role="button"
                       tabIndex={0}
-                      aria-label="2026 — Year Peramedia was founded (click for particle effect)"
+                      aria-label="2021 — Year Peramedia was founded (click for particle effect)"
                       title="Click to disintegrate"
                     >
                       <Image
-                        src="/year-2026-card.png"
-                        alt="2026"
+                        src="/year-2021-card.png"
+                        alt="2021"
                         width={630}
                         height={630}
                         priority
                         className="about-year-img about-year-img-dark"
                       />
                       <Image
-                        src="/year-2026-lime.png"
+                        src="/year-2021-lime.png"
                         alt=""
                         aria-hidden="true"
                         width={630}
@@ -553,7 +553,7 @@ export default function AboutExperience() {
 
             <div className="about-jump-strip">
               <a href="#story">01 STORY</a>
-              <a href="#journey">02 2026 JOURNEY</a>
+              <a href="#journey">02 2021 JOURNEY</a>
               <a href="#delivered">03 APPS DELIVERED</a>
               <a href="#capabilities">04 CAPABILITIES</a>
               <a href="#stack">05 TECH STACK</a>
@@ -591,7 +591,7 @@ export default function AboutExperience() {
 
             <Reveal className="about-story-body">
               <p>
-                We launched <strong>Peramedia in 2026</strong> with a clear observation: growing
+                We launched <strong>Peramedia in 2021</strong> with a clear observation: growing
                 businesses rarely need bloated enterprise software or another cookie-cutter
                 template. They need sharp, custom systems shaped around how their teams actually
                 work.
@@ -613,11 +613,11 @@ export default function AboutExperience() {
           </div>
         </section>
 
-        {/* 4. Interactive 2026 Journey Timeline */}
+        {/* 4. Interactive 2021 Journey Timeline */}
         <section className="about-journey section-wrap" id="journey">
           <div className="about-section-head">
             <Reveal>
-              <p className="eyebrow section-label">03 / THE 2026 TIMELINE</p>
+              <p className="eyebrow section-label">03 / THE 2021 TIMELINE</p>
             </Reveal>
             <Reveal>
               <h2>
@@ -628,7 +628,7 @@ export default function AboutExperience() {
             </Reveal>
             <Reveal>
               <p className="section-note">
-                From day one in 2026 to five distinct production-grade platforms spanning AI, SaaS,
+                From day one in 2021 to five distinct production-grade platforms spanning AI, SaaS,
                 and full-stack web engineering.
               </p>
             </Reveal>
@@ -849,7 +849,7 @@ export default function AboutExperience() {
               </div>
               <div className="preview-caption">
                 <span>SOURCED DIRECTLY FROM SHIPPED APPS</span>
-                <span>2026</span>
+                <span>2021</span>
               </div>
             </div>
           </div>
@@ -858,7 +858,7 @@ export default function AboutExperience() {
         {/* 8. Contact, Phone, GitHub & LinkedIn Hub */}
         <section className="big-cta about-connect" id="connect">
           <div className="cta-ghost" aria-hidden="true">
-            PERAMEDIA · EST. 2026 ·
+            PERAMEDIA · EST. 2021 ·
           </div>
           <div className="big-cta-inner section-wrap">
             <div className="about-connect-head">
@@ -951,7 +951,7 @@ export default function AboutExperience() {
                 </a>
                 <div className="about-connect-foot">
                   <span>{studioInfo.location}</span>
-                  <span className="about-live-pill">EST. 2026</span>
+                  <span className="about-live-pill">EST. 2021</span>
                 </div>
               </div>
             </div>

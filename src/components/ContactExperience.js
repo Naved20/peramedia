@@ -138,7 +138,7 @@ export default function ContactExperience() {
               {/* Left Column: Crystal-Clear Direct Ways to Reach Us */}
               <div className="contact-page-left">
                 <p className="eyebrow">
-                  <span className="status-dot" /> 01 / CONTACT PERAMEDIA <b>·</b> OPEN FOR 2026
+                  <span className="status-dot" /> 01 / CONTACT PERAMEDIA <b>·</b> OPEN FOR 2021
                 </p>
                 <h1>
                   Let&apos;s build

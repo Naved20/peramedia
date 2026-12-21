@@ -9,6 +9,7 @@ import LiquidCursor from "@/components/LiquidCursor";
 import ParticleDisintegration from "@/components/ParticleDisintegration";
 import { Arrow, Footer, Navbar } from "@/components/SiteChrome";
 import SoundEngine from "@/components/SoundEngine";
+import { aeoFaqs } from "@/lib/seoData";
 import {
   automationFlows,
   steps,
@@ -649,6 +650,32 @@ export default function ServicesExperience() {
                 <p>{detail}</p>
               </Reveal>
             ))}
+          </div>
+        </section>
+
+        {/* 6.5 AEO Quick Answers (FAQ) */}
+        <section className="aeo-faq-section section-wrap" id="faq">
+          <div className="aeo-faq-grid">
+            <div className="aeo-faq-head">
+              <p className="eyebrow section-label">06 / QUICK ANSWERS</p>
+              <h2>
+                Common questions
+                <br />
+                <span>answered clearly.</span>
+              </h2>
+            </div>
+
+            <div className="aeo-faq-list">
+              {aeoFaqs.map((faq, idx) => (
+                <details className="aeo-faq-item" key={faq.question} open={idx === 0}>
+                  <summary>
+                    <span>0{idx + 1}</span>
+                    <strong>{faq.question}</strong>
+                  </summary>
+                  <p>{faq.answer}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 

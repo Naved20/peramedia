@@ -1,0 +1,37 @@
+# Peramedia — 3D & Digital Product Studio
+
+> Peramedia (founded 2021 in Bengaluru, India) is an independent digital product and 3D software studio building custom web applications, interactive 3D motion websites, WhatsApp Business automation, Instagram growth & DM funnels, end-to-end business automation, and applied AI systems.
+
+## Core Services
+- **Custom Web Development**: Next.js 16, React 19, TypeScript, PostgreSQL, Supabase, SaaS platforms, business dashboards, customer portals, booking engines, and e-commerce systems.
+- **3D Studio & Spatial Motion**: 60fps 3D page fly-throughs, interactive 3D product/art showcases, liquid cursors, particle physics, genie scroll choreography, and Web Audio API motion feedback.
+- **WhatsApp Business Automation**: Official WhatsApp Cloud API bots, 24/7 lead capture, automated appointment booking, order receipts, PDF quotes, and CRM sync.
+- **Instagram Growth & DM Systems**: Automated comment & story-reply DM triggers, 3D motion launch assets, link-in-bio microsites, and creator/campaign analytics.
+- **Business Workflow Automation**: Connecting forms, payments, invoicing, payroll, attendance, and reporting into hands-free pipelines.
+- **Applied AI & Computer Vision**: Enterprise RAG knowledge assistants with clickable citations (LangGraph, pgvector, Groq) and contactless facial biometric attendance (RetinaFace, ArcFace, TensorFlow.js).
+- **UI/UX & Design Systems**: Editorial interfaces, design tokens, mobile-first responsive layouts, and multi-language RTL support (English, Hindi, Urdu, Arabic).
+
+## Shipped Platforms (2021)
+- **FieldDesk**: Flagship Enterprise HRMS & Operations Platform with FaceHub biometric attendance, payroll, Kanban tasks, and offline PWA support.
+- **Presence**: Multi-tenant contactless face recognition attendance SaaS powered by RetinaFace + ArcFace 512-D embeddings.
+- **Enterprise RAG Knowledge Assistant**: Two-stage semantic search + reranking RAG pipeline with RBAC isolation and streaming SSE answers.
+- **NEURALIB**: Digital book library with NEURALIB Vision AI cover scanning.
+- **Thanks Giving**: Role-based privacy-first Zakat & direct giving platform supporting English, Hindi, Urdu, and Arabic RTL.
+
+## Process
+1. **Discover (Days 01–04)**: 45-minute workflow audit → 1-page technical blueprint.
+2. **Design (Days 05–10)**: Clickable in-browser prototype + 3D motion & design token spec.
+3. **Build (Weeks 02–05)**: Full-stack weekly sprints with live Thursday staging demos.
+4. **Launch (Final Week + Ongoing)**: 99+ Lighthouse deployment, security & RLS checks, team onboarding, and 100% client code ownership.
+
+## Key Pages
+- Home: /
+- Services: /services
+- About (Est. 2021): /about
+- Process: /process
+- Contact: /contact
+
+## Direct Contact
+- WhatsApp & Phone: +91 88785 02349 (https://wa.me/918878502349)
+- Email: peramidea0@gmail.com
+- Location: Bengaluru, India
