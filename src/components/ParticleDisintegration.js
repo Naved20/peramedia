@@ -38,7 +38,7 @@ function pickPalette(el) {
   if (el.classList.contains("about-mark")) return ACCENT_PALETTE;
   if (
     el.closest(
-      ".marquee, .big-cta, .footer, .about-metrics-band, .about-connect, .services-stage-card, .services-scope-summary"
+      ".marquee, .big-cta, .footer, .about-metrics-band, .about-connect, .services-stage-card, .services-scope-summary, .process-terminal, .process-contrast"
     ) ||
     el.classList.contains("button-dark")
   ) {
@@ -181,7 +181,7 @@ export default function ParticleDisintegration() {
 
       // Crisp particle burst on interactive buttons / links / service rows
       const burstEl = target.closest(
-        ".button, .nav-cta, .project-open, .service-row, .project-actions a, .about-filter-pill, .about-cap-card, .about-copy-btn, .services-catalog-card, .services-scope-chip"
+        ".button, .nav-cta, .project-open, .service-row, .project-actions a, .about-filter-pill, .about-cap-card, .about-copy-btn, .services-catalog-card, .services-scope-chip, .process-kinetic-step, .process-gate-item, .process-cadence-day"
       );
       if (burstEl) {
         const rect = burstEl.getBoundingClientRect();

@@ -19,6 +19,10 @@ const INTERACTIVE_SELECTOR = [
   ".services-catalog-card",
   ".services-flow-node",
   ".services-scope-chip",
+  ".process-kinetic-step",
+  ".process-chapter",
+  ".process-cadence-day",
+  ".process-gate-item",
 ].join(", ");
 
 export default function SoundEngine() {

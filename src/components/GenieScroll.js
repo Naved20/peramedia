@@ -22,6 +22,9 @@ const GENIE_SELECTORS = [
   ".services-catalog-layout",
   ".services-flow-stage",
   ".services-scope-grid",
+  ".process-contrast-table",
+  ".process-cadence-grid",
+  ".process-readiness-box",
 ].join(", ");
 
 function clamp(value, min, max) {
