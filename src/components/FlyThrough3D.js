@@ -83,7 +83,7 @@ export default function FlyThrough3D() {
     // Interactive 3D tilt cards for previews & brand mark
     const tiltTargets = Array.from(
       document.querySelectorAll(
-        ".project-visual, .service-preview, .about-mark, .about-stack-panel"
+        ".project-visual, .service-preview, .about-mark, .about-stack-panel, .about-hero-art-frame"
       )
     );
     const tiltCleanups = tiltTargets.map((el) => {
@@ -92,10 +92,13 @@ export default function FlyThrough3D() {
         const rect = el.getBoundingClientRect();
         const px = (e.clientX - rect.left) / rect.width - 0.5;
         const py = (e.clientY - rect.top) / rect.height - 0.5;
-        el.style.setProperty("--tilt-rx", `${(-py * 10).toFixed(2)}deg`);
-        el.style.setProperty("--tilt-ry", `${(px * 12).toFixed(2)}deg`);
-        el.style.setProperty("--tilt-px", `${(px * 16).toFixed(1)}px`);
-        el.style.setProperty("--tilt-py", `${(py * 12).toFixed(1)}px`);
+        const isArt = el.classList.contains("about-hero-art-frame");
+        const multX = isArt ? 16 : 10;
+        const multY = isArt ? 18 : 12;
+        el.style.setProperty("--tilt-rx", `${(-py * multX).toFixed(2)}deg`);
+        el.style.setProperty("--tilt-ry", `${(px * multY).toFixed(2)}deg`);
+        el.style.setProperty("--tilt-px", `${(px * (isArt ? 20 : 16)).toFixed(1)}px`);
+        el.style.setProperty("--tilt-py", `${(py * (isArt ? 16 : 12)).toFixed(1)}px`);
         el.classList.add("is-tilting");
       };
       const onLeave = () => {

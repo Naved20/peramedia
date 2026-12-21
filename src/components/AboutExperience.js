@@ -20,6 +20,161 @@ import {
 
 const FILTERS = ["All", "AI & Vision", "Enterprise SaaS", "Web Apps", "Social Impact"];
 
+const STUDIO_ARTWORKS = [
+  {
+    id: "pixel-cat",
+    code: "1",
+    label: "BLAST CAT",
+    title: "Cool Under Pressure",
+    src: "/studio-pixel-cat.png",
+    width: 736,
+    height: 736,
+    aspectRatio: "736 / 736",
+
+   
+  },
+  {
+    id: "cityscape",
+    code: "02",
+    label: "CITYSCAPE",
+    title: "Built for Scale",
+    src: "/studio-cityscape.jpg",
+    width: 575,
+    height: 1024,
+    aspectRatio: "575 / 1024",
+  },
+  {
+    id: "alley",
+    code: "03",
+    label: "NIGHT ALLEY",
+    title: "Warmth in Craft",
+    src: "/studio-alley-art.jpg",
+    width: 576,
+    height: 1024,
+    aspectRatio: "576 / 1024",
+  },
+  {
+    id: "cassettes",
+    code: "04",
+    label: "CASSETTES",
+    title: "Analog Soul, Digital Edge",
+    src: "/studio-cassettes-art.jpg",
+    width: 576,
+    height: 1024,
+    aspectRatio: "576 / 1024",
+  },
+  {
+    id: "90s",
+    code: "05",
+    label: "90's",
+    title: "old money aesthetic",
+    src: "/image.png",
+    width: 576,
+    height: 576,
+    aspectRatio: "576 / 576",
+  },
+  {
+    id: "rewind",
+    code: "06",
+    label: "BE KIND",
+    title: "Remember to Rewind",
+    src: "/studio-rewind.jpg",
+    width: 819,
+    height: 1024,
+    aspectRatio: "819 / 1024",
+  },
+  {
+    id: "nokia-tune",
+    code: "07",
+    label: "NOKIA TUNE",
+    title: "Arabian Tune 10:34",
+    src: "/studio-nokia-tune.png",
+    width: 1024,
+    height: 992,
+    aspectRatio: "1024 / 992",
+  },
+  {
+    id: "camera-hand",
+    code: "08",
+    label: "SNAPSHOT",
+    title: "Frame the Moment",
+    src: "/studio-camera-hand.png",
+    width: 491,
+    height: 508,
+    aspectRatio: "491 / 508",
+  },
+  {
+    id: "headphones",
+    code: "09",
+    label: "HEADPHONES",
+    title: "Halftone Sound",
+    src: "/studio-headphones.png",
+    width: 736,
+    height: 736,
+    aspectRatio: "736 / 736",
+  },
+  {
+    id: "pixel-spotify",
+    code: "10",
+    label: "8-BIT AUDIO",
+    title: "Pixel Frequency",
+    src: "/studio-pixel-spotify.png",
+    width: 736,
+    height: 736,
+    aspectRatio: "736 / 736",
+  },
+  {
+    id: "pixel-spidey",
+    code: "11",
+    label: "PIXEL HERO",
+    title: "Swing Into Action",
+    src: "/studio-pixel-spidey.png",
+    width: 736,
+    height: 736,
+    aspectRatio: "736 / 736",
+  },
+  {
+    id: "pixel-exit",
+    code: "12",
+    label: "EXIT GRID",
+    title: "Escape Velocity",
+    src: "/studio-pixel-exit.png",
+    width: 1024,
+    height: 377,
+    aspectRatio: "1024 / 377",
+  },
+  {
+    id: "pixel-bat",
+    code: "13",
+    label: "NIGHT WING",
+    title: "Grid Silhouette",
+    src: "/studio-pixel-bat.png",
+    width: 735,
+    height: 397,
+    aspectRatio: "735 / 397",
+  },
+  {
+     id: "lighthouse",
+    code: "01",
+    label: "LIGHTHOUSE",
+    title: "Signal in the Noise",
+    src: "/studio-lighthouse.jpg",
+    width: 512,
+    height: 1024,
+    aspectRatio: "512 / 1024",
+  },
+  {
+    id: "spidey-music",
+    code: "15",
+    label: "LO-FI SPIDEY",
+    title: "Tuned In",
+    src: "/studio-spidey-music.png",
+    width: 576,
+    height: 1024,
+    aspectRatio: "576 / 1024",
+  },
+];
+
 function CountUp({ target, suffix = "", pad = 0 }) {
   const ref = useRef(null);
   const formattedTarget = pad ? String(target).padStart(pad, "0") : String(target);
@@ -107,6 +262,9 @@ export default function AboutExperience() {
   const [activeFilter, setActiveFilter] = useState("All");
   const [activeTechGroup, setActiveTechGroup] = useState("All");
   const [activeMilestone, setActiveMilestone] = useState(0);
+  const [activeArtwork, setActiveArtwork] = useState(0);
+  const [artSwitching, setArtSwitching] = useState(false);
+  const currentArt = STUDIO_ARTWORKS[activeArtwork];
 
   const filteredProjects = useMemo(() => {
     if (activeFilter === "All") return projects;
@@ -132,6 +290,14 @@ export default function AboutExperience() {
   };
 
   useEffect(() => {
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      requestAnimationFrame(() => {
+        if (!window.location.hash) {
+          window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        }
+      });
+    }
     const revealItems = document.querySelectorAll(".reveal");
     const observer = new IntersectionObserver(
       (entries) =>
@@ -169,62 +335,128 @@ export default function AboutExperience() {
         {/* 1. About Hero */}
         <section className="about-page-hero section-wrap">
           <div className="hero-inner about-hero-inner">
-            <p className="eyebrow">
-              <span className="status-dot" /> 01 / ABOUT PERAMEDIA <b>·</b> EST. 2026
-            </p>
+            <div className="about-hero-layout">
+              <div className="about-hero-left">
+                <p className="eyebrow">
+                  <span className="status-dot" /> 01 / ABOUT PERAMEDIA <b>·</b> EST. 2026
+                </p>
 
-            <div className="about-hero-stage">
-              <div className="about-hero-headline-row">
-                <h1 className="about-hero-started">Started in</h1>
+                <div className="about-hero-stage">
+                  <div className="about-hero-headline-row">
+                    <h1 className="about-hero-started">Started in</h1>
 
-                <div
-                  className="about-mark about-hero-mark about-year-card"
-                  role="button"
-                  tabIndex={0}
-                  aria-label="2026 — Year Peramedia was founded (click for particle effect)"
-                  title="Click to disintegrate"
-                >
-                  <Image
-                    src="/year-2026-card.png"
-                    alt="2026"
-                    width={630}
-                    height={630}
-                    priority
-                    className="about-year-img about-year-img-dark"
-                  />
-                  <Image
-                    src="/year-2026-lime.png"
-                    alt=""
-                    aria-hidden="true"
-                    width={630}
-                    height={630}
-                    className="about-year-img about-year-img-lime"
-                  />
+                    <div
+                      className="about-mark about-hero-mark about-year-card"
+                      role="button"
+                      tabIndex={0}
+                      aria-label="2026 — Year Peramedia was founded (click for particle effect)"
+                      title="Click to disintegrate"
+                    >
+                      <Image
+                        src="/year-2026-card.png"
+                        alt="2026"
+                        width={630}
+                        height={630}
+                        priority
+                        className="about-year-img about-year-img-dark"
+                      />
+                      <Image
+                        src="/year-2026-lime.png"
+                        alt=""
+                        aria-hidden="true"
+                        width={630}
+                        height={630}
+                        className="about-year-img about-year-img-lime"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="about-hero-continuation">
+                    <h2>
+                      Built to make software
+                      <br />
+                      <span>feel effortless</span>
+                      <span className="hero-period">.</span>
+                    </h2>
+                  </div>
+
+                  <div className="about-hero-bottom">
+                    <p className="about-hero-lead">
+                      Peramedia is an independent digital product studio turning manual operations,
+                      scattered spreadsheets, and ambitious ideas into fast, dependable web
+                      platforms and AI-powered systems.
+                    </p>
+                    <div className="about-hero-actions">
+                      <Link className="button button-dark" href="/#contact">
+                        Start a project <Arrow diagonal />
+                      </Link>
+                      <a className="text-link" href="#connect">
+                        Contact &amp; links <Arrow />
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <div className="about-hero-continuation">
-                <h2>
-                  Built to make software
-                  <br />
-                  <span>feel effortless</span>
-                  <span className="hero-period">.</span>
-                </h2>
-              </div>
+              <div className="about-hero-art-panel">
+                <div
+                  className={`about-hero-art-frame${artSwitching ? " is-art-switching" : ""}`}
+                  title="Click to disintegrate"
+                >
+                  <div className="about-art-top">
+                    <span>
+                      <i className="status-dot" /> {currentArt.code} / {String(STUDIO_ARTWORKS.length).padStart(2, "0")}
+                    </span>
+                    <span>{currentArt.title.toUpperCase()}</span>
+                  </div>
+                  <div
+                    className="about-art-media"
+                    style={{
+                      aspectRatio: currentArt.aspectRatio,
+                      "--art-ratio": currentArt.width / currentArt.height,
+                    }}
+                  >
+                    <Image
+                      key={currentArt.id}
+                      src={currentArt.src}
+                      alt={currentArt.title}
+                      width={currentArt.width}
+                      height={currentArt.height}
+                      priority
+                      className="about-art-img"
+                    />
+                    <div className="about-art-tint" aria-hidden="true" />
+                    <div className="about-art-glint" aria-hidden="true" />
+                  </div>
+                  <div className="about-art-foot">
+                    <span>{currentArt.width}×{currentArt.height}</span>
+                    <span>CLICK ART ✳</span>
+                  </div>
+                </div>
 
-              <div className="about-hero-bottom">
-                <p className="about-hero-lead">
-                  Peramedia is an independent digital product studio turning manual operations,
-                  scattered spreadsheets, and ambitious ideas into fast, dependable web platforms
-                  and AI-powered systems.
-                </p>
-                <div className="about-hero-actions">
-                  <Link className="button button-dark" href="/#contact">
-                    Start a project <Arrow diagonal />
-                  </Link>
-                  <a className="text-link" href="#connect">
-                    Contact &amp; links <Arrow />
-                  </a>
+                <div className="about-art-switcher" role="tablist" aria-label="Studio artwork selector">
+                  {STUDIO_ARTWORKS.map((art, index) => (
+                    <button
+                      key={art.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeArtwork === index}
+                      className={activeArtwork === index ? "is-active" : undefined}
+                      onClick={() => {
+                        if (index === activeArtwork) return;
+                        setArtSwitching(true);
+                        setActiveArtwork(index);
+                        window.dispatchEvent(
+                          new CustomEvent("peramedia:disintegrate", {
+                            detail: { selector: ".about-hero-art-frame" },
+                          })
+                        );
+                        window.setTimeout(() => setArtSwitching(false), 520);
+                      }}
+                    >
+                      {art.code} {art.label}
+                    </button>
+                  ))}
                 </div>
               </div>
             </div>

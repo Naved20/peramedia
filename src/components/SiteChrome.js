@@ -13,11 +13,31 @@ export function Arrow({ diagonal = false }) {
   );
 }
 
+function scrollToTopInstant() {
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+}
+
 export function Navbar({ currentPage = "home" }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const closeMenu = () => setMenuOpen(false);
   const homePrefix = currentPage === "home" ? "" : "/";
+
+  const handleHomeClick = (e) => {
+    closeMenu();
+    if (currentPage === "home") {
+      e.preventDefault();
+      scrollToTopInstant();
+    }
+  };
+
+  const handleAboutClick = (e) => {
+    closeMenu();
+    if (currentPage === "about") {
+      e.preventDefault();
+      scrollToTopInstant();
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,8 +52,8 @@ export function Navbar({ currentPage = "home" }) {
     <header className={`site-header${menuOpen ? " menu-open" : ""}${scrolled ? " is-scrolled" : ""}`}>
       <Link
         className="wordmark"
-        href={currentPage === "home" ? "#top" : "/"}
-        onClick={closeMenu}
+        href="/"
+        onClick={handleHomeClick}
         aria-label="Peramedia home"
       >
         <Image src="/logo-mark.png" alt="" className="wordmark-logo" width={20} height={25} priority />
@@ -42,11 +62,19 @@ export function Navbar({ currentPage = "home" }) {
         </span>
       </Link>
       <nav className="desktop-nav" aria-label="Main navigation">
-        <Link href={`${homePrefix}#work`}>Work</Link>
+        <Link
+          href="/"
+          onClick={handleHomeClick}
+          className={currentPage === "home" ? "is-nav-active" : undefined}
+          aria-current={currentPage === "home" ? "page" : undefined}
+        >
+          Home
+        </Link>
         <Link href={`${homePrefix}#services`}>Services</Link>
         <Link href={`${homePrefix}#process`}>Process</Link>
         <Link
           href="/about"
+          onClick={handleAboutClick}
           className={currentPage === "about" ? "is-nav-active" : undefined}
           aria-current={currentPage === "about" ? "page" : undefined}
         >
@@ -68,8 +96,12 @@ export function Navbar({ currentPage = "home" }) {
         <span />
       </button>
       <nav className="mobile-nav" aria-label="Mobile navigation" inert={!menuOpen}>
-        <Link href={`${homePrefix}#work`} onClick={closeMenu}>
-          Work <Arrow diagonal />
+        <Link
+          href="/"
+          onClick={handleHomeClick}
+          aria-current={currentPage === "home" ? "page" : undefined}
+        >
+          Home <Arrow diagonal />
         </Link>
         <Link href={`${homePrefix}#services`} onClick={closeMenu}>
           Services <Arrow diagonal />
@@ -77,7 +109,11 @@ export function Navbar({ currentPage = "home" }) {
         <Link href={`${homePrefix}#process`} onClick={closeMenu}>
           Process <Arrow diagonal />
         </Link>
-        <Link href="/about" onClick={closeMenu} aria-current={currentPage === "about" ? "page" : undefined}>
+        <Link
+          href="/about"
+          onClick={handleAboutClick}
+          aria-current={currentPage === "about" ? "page" : undefined}
+        >
           About <Arrow diagonal />
         </Link>
         <Link href={`${homePrefix}#contact`} onClick={closeMenu}>

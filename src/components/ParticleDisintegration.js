@@ -171,7 +171,7 @@ export default function ParticleDisintegration() {
       if (!(target instanceof Element)) return;
 
       // Full Thanos-style disintegration wave on project visuals & brand mark
-      const waveEl = target.closest(".project-visual, .about-mark");
+      const waveEl = target.closest(".project-visual, .about-mark, .about-hero-art-frame");
       if (waveEl) {
         triggerWaveDisintegration(waveEl);
         return;

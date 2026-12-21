@@ -57,7 +57,7 @@ export default function LiquidCursor() {
       );
       isInteractive = Boolean(
         el.closest(
-          "a, button, summary, input, select, textarea, .service-row, .project-visual, .about-mark, .problem-row, .about-timeline-row, .about-cap-card, .about-connect-card"
+          "a, button, summary, input, select, textarea, .service-row, .project-visual, .about-mark, .problem-row, .about-timeline-row, .about-cap-card, .about-connect-card, .about-hero-art-frame"
         )
       );
       isHidden = Boolean(el.closest("input, textarea, select"));
