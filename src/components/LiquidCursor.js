@@ -51,11 +51,13 @@ export default function LiquidCursor() {
       const el = document.elementFromPoint(x, y);
       if (!el) return;
       isDark = Boolean(
-        el.closest(".marquee, .big-cta, .footer, .button-dark, .nav-cta:hover")
+        el.closest(
+          ".marquee, .big-cta, .footer, .button-dark, .about-metrics-band, .about-connect, .about-year-card, .about-filter-pill.is-active, .nav-cta:hover"
+        )
       );
       isInteractive = Boolean(
         el.closest(
-          "a, button, summary, input, select, textarea, .service-row, .project-visual, .about-mark, .problem-row"
+          "a, button, summary, input, select, textarea, .service-row, .project-visual, .about-mark, .problem-row, .about-timeline-row, .about-cap-card, .about-connect-card"
         )
       );
       isHidden = Boolean(el.closest("input, textarea, select"));

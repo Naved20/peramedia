@@ -1,11 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import FlyThrough3D from "@/components/FlyThrough3D";
 import GenieScroll from "@/components/GenieScroll";
 import LiquidCursor from "@/components/LiquidCursor";
 import ParticleDisintegration from "@/components/ParticleDisintegration";
+import { Arrow, Footer, Navbar } from "@/components/SiteChrome";
 
 const services = [
 ["01", "Custom web applications", "Purpose-built platforms that turn complicated workflows into clear, dependable products."],
@@ -177,11 +179,6 @@ const steps = [
 ];
 const problems = [["Manual booking", "Online booking"], ["Spreadsheets", "Business dashboard"], ["Phone calls", "Customer portal"], ["Repetitive work", "Automation"], ["Disconnected tools", "One connected system"]];
 
-function Arrow({ diagonal = false }) {
-return <span className={diagonal ? "arrow arrow-diagonal" : "arrow"} aria-hidden="true">{diagonal ? "↗" : "→"}</span>
-;
-}
-
 function Reveal({ children, className = "" }) {
 return <div className={`reveal ${className}`}>{children}</div>
 ;
@@ -266,56 +263,6 @@ return <div className={`interface-art art-${type}${compact ? " art-compact" : ""
     </span>
   </div>
 </div>
-;
-}
-
-function Navbar() {
-const [menuOpen, setMenuOpen] = useState(false);
-const [scrolled, setScrolled] = useState(false);
-const closeMenu = () => setMenuOpen(false);
-
-useEffect(() => {
-const handleScroll = () => {
-setScrolled(window.scrollY > 30);
-};
-handleScroll();
-window.addEventListener("scroll", handleScroll, { passive: true });
-return () => window.removeEventListener("scroll", handleScroll);
-}, []);
-
-return <header className={`site-header${menuOpen ? " menu-open" : ""}${scrolled ? " is-scrolled" : ""}`}>
-  <a className="wordmark" href="#top" onClick={closeMenu} aria-label="Peramedia home">
-    <Image src="/logo-mark.png" alt="" className="wordmark-logo" width={20} height={25} priority />
-    <span>PERAMEDIA<span className="wordmark-dot">.</span>
-    </span>
-  </a>
-  <nav className="desktop-nav" aria-label="Main navigation">
-    <a href="#work">Work</a>
-    <a href="#services">Services</a>
-    <a href="#process">Process</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <a className="nav-cta" href="#contact">Start a project <Arrow diagonal />
-  </a>
-  <button className="menu-toggle" type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
-    <span />
-    <span />
-  </button>
-  <nav className="mobile-nav" aria-label="Mobile navigation" inert={!menuOpen}>
-    <a href="#work" onClick={closeMenu}>Work <Arrow diagonal />
-    </a>
-    <a href="#services" onClick={closeMenu}>Services <Arrow diagonal />
-    </a>
-    <a href="#process" onClick={closeMenu}>Process <Arrow diagonal />
-    </a>
-    <a href="#about" onClick={closeMenu}>About <Arrow diagonal />
-    </a>
-    <a href="#contact" onClick={closeMenu}>Contact <Arrow diagonal />
-    </a>
-    <p>SOFTWARE STUDIO, Bengaluru</p>
-  </nav>
-</header>
 ;
 }
 
@@ -700,8 +647,8 @@ return <section className="about section-wrap" id="about">
       <p>Peramedia is a digital product studio focused on building practical software for ambitious businesses. We bring strategy, thoughtful design, engineering, and automation together to create digital systems that help businesses operate better.</p>
     </Reveal>
     <Reveal>
-      <a className="text-link" href="#contact">A little more about us <Arrow />
-      </a>
+      <Link className="text-link" href="/about">A little more about us <Arrow />
+      </Link>
     </Reveal>
   </div>
 </section>
@@ -836,47 +783,6 @@ return <section className="contact section-wrap" id="contact">
     </form>
   </div>
 </section>
-;
-}
-
-function Footer() {
-return <footer className="footer">
-  <div className="footer-top section-wrap">
-    <div className="footer-brand">
-      <a className="wordmark" href="#top">
-        <Image src="/logo-mark.png" alt="" className="wordmark-logo" width={20} height={25} />
-        <span>PERAMEDIA<span className="wordmark-dot">.</span>
-        </span>
-      </a>
-      <p>Software for businesses<br />ready to move forward.</p>
-      <span className="footer-location">
-        <i className="status-dot" /> INDEPENDENT STUDIO · INDIA </span>
-    </div>
-    <div className="footer-links">
-      <div>
-        <span className="footer-label">EXPLORE</span>
-        <a href="#work">Work</a>
-        <a href="#services">Services</a>
-        <a href="#process">Process</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <div>
-        <span className="footer-label">ELSEWHERE</span>
-        <a href="https://github.com" target="_blank" rel="noreferrer">GitHub <Arrow diagonal />
-        </a>
-        <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn <Arrow diagonal />
-        </a>
-      </div>
-    </div>
-  </div>
-  <div className="footer-bottom section-wrap">
-    <span>© 2026 PERAMEDIA</span>
-    <span>SOFTWARE THAT MOVES YOU FORWARD <b>↗</b>
-    </span>
-    <a href="#top">BACK TO TOP ↑</a>
-  </div>
-</footer>
 ;
 }
 

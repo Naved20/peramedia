@@ -36,7 +36,10 @@ const MAX_PARTICLES = 1200;
 function pickPalette(el) {
   if (!el) return LIGHT_PALETTE;
   if (el.classList.contains("about-mark")) return ACCENT_PALETTE;
-  if (el.closest(".marquee, .big-cta, .footer") || el.classList.contains("button-dark")) {
+  if (
+    el.closest(".marquee, .big-cta, .footer, .about-metrics-band, .about-connect") ||
+    el.classList.contains("button-dark")
+  ) {
     return DARK_PALETTE;
   }
   return LIGHT_PALETTE;
@@ -176,7 +179,7 @@ export default function ParticleDisintegration() {
 
       // Crisp particle burst on interactive buttons / links / service rows
       const burstEl = target.closest(
-        ".button, .nav-cta, .project-open, .service-row, .project-actions a"
+        ".button, .nav-cta, .project-open, .service-row, .project-actions a, .about-filter-pill, .about-cap-card, .about-copy-btn"
       );
       if (burstEl) {
         const rect = burstEl.getBoundingClientRect();

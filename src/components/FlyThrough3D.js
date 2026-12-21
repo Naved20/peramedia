@@ -82,7 +82,9 @@ export default function FlyThrough3D() {
 
     // Interactive 3D tilt cards for previews & brand mark
     const tiltTargets = Array.from(
-      document.querySelectorAll(".project-visual, .service-preview, .about-mark")
+      document.querySelectorAll(
+        ".project-visual, .service-preview, .about-mark, .about-stack-panel"
+      )
     );
     const tiltCleanups = tiltTargets.map((el) => {
       const onMove = (e) => {
@@ -111,7 +113,7 @@ export default function FlyThrough3D() {
       };
     });
 
-    const hero = document.querySelector(".hero");
+    const hero = document.querySelector(".hero, .about-page-hero");
     const heroInner = document.querySelector(".hero-inner");
     const heroArt = document.querySelector(".hero-backdrop-art");
     const ctaOrbit = document.querySelector(".cta-orbit");

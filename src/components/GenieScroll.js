@@ -13,6 +13,12 @@ const GENIE_SELECTORS = [
   ".big-cta-inner",
   ".contact-heading",
   ".form-wrap",
+  ".about-story-grid",
+  ".about-timeline",
+  ".about-work-card",
+  ".about-cap-grid",
+  ".about-principles-layout",
+  ".about-connect-grid",
 ].join(", ");
 
 function clamp(value, min, max) {
