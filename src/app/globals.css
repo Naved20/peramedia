@@ -7108,6 +7108,45 @@ main {
   color: var(--accent);
 }
 
+.project-card-6 .project-visual-branded {
+  background: #e1e6d8;
+}
+
+.project-preview-pawty .project-preview-symbol {
+  border: 0;
+}
+
+.project-preview-pawty .project-preview-symbol i {
+  position: absolute;
+  border: 1px solid #799f30;
+  border-radius: 50%;
+  background: rgba(200, 237, 104, .22);
+}
+
+.project-preview-pawty .project-preview-symbol i:first-child {
+  top: 12px;
+  left: 6px;
+  width: 28px;
+  height: 28px;
+}
+
+.project-preview-pawty .project-preview-symbol i:nth-child(2) {
+  top: 12px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  background: rgba(121, 159, 48, .18);
+}
+
+.project-preview-pawty .project-preview-symbol i:nth-child(3) {
+  bottom: 4px;
+  left: 22px;
+  width: 14px;
+  height: 14px;
+  background: #8eaa4d;
+  border: 0;
+}
+
 @media (max-width: 900px) {
   .home-section-dock {
     display: none;

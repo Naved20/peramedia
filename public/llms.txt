@@ -18,6 +18,8 @@
 - **Enterprise RAG Knowledge Assistant**: Two-stage semantic search + reranking RAG pipeline with RBAC isolation and streaming SSE answers.
 - **NEURALIB**: Digital book library with NEURALIB Vision AI cover scanning.
 - **Thanks Giving**: Role-based privacy-first Zakat & direct giving platform supporting English, Hindi, Urdu, and Arabic RTL.
+- **Pawty**: Pet dating app & social PWA built on a delightfully absurd idea—combining Tinder-style swipe matching, Compatibility % court verdicts, and a Red Flag leaderboard with Instagram-style feed/stories, Leaflet spots, and WebRTC calling.
+- **Pawty**: Pet dating app & social PWA built on a delightfully absurd idea—combining Tinder-style swipe matching, Compatibility % court verdicts, and a Red Flag leaderboard with Instagram-style feed/stories, Leaflet spots, and WebRTC calling.
 
 ## Process
 1. **Discover (Days 01–04)**: 45-minute workflow audit → 1-page technical blueprint.

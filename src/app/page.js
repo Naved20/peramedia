@@ -171,6 +171,34 @@ const projects = [
     liveDemo: "https://thanks-giving.vercel.app/",
     source: "https://github.com/Naved20/Thanks-Giving",
   },
+  {
+    number: "06",
+    name: "Pawty",
+    title: "Pawty – Pet Dating App & Playful Social PWA",
+    category: "PET DATING / ABSURD CONCEPT / PWA / WEBRTC",
+    description: "Built on a delightfully absurd idea: a full-blown dating app for pets and their owners — blending Tinder-style swipe matching and Compatibility % court verdicts with an Instagram-style feed, stories, events, and WebRTC calling.",
+    details: [
+      "Pawty takes an intentionally absurd premise—dating for pets—and builds it with full production craft: Tinder-style swipe discovery, Compatibility % & Court Verdicts, Super Paw / Save, and a weekly Red Flag Leaderboard of the most chaotic pets.",
+      "Around the dating core, it features a priority Home Feed with double-tap pet sounds, 24-hour photo stories, multi-pet Instagram-style profiles with shareable cards, DMs with playdate invites, a Pawty Events board, Leaflet map spots for pet-friendly cafes, and free peer-to-peer WebRTC voice and video calls.",
+    ],
+    features: [
+      "Pet dating swipe discovery with Compatibility % & Court Verdict",
+      "Weekly Red Flag Leaderboard for the most chaotic pets",
+      "Priority Home Feed, double-tap pet sounds & 24-hr stories",
+      "Instagram-style multi-pet profiles & downloadable share cards",
+      "DMs with playdate invites, story replies & post-date vibe reviews",
+      "Peer-to-peer WebRTC voice & video calling with draggable PiP",
+      "Pawty Events board & Leaflet map for pet-friendly parks/cafes",
+      "Google OAuth, Gmail SMTP OTP reset & installable PWA support",
+    ],
+    technologies: ["Next.js 16", "React 19", "Tailwind CSS 4", "MongoDB", "NextAuth v5", "WebRTC", "Cloudinary", "Leaflet", "Nodemailer", "lucide-react"],
+    tags: ["Pet Dating", "Absurd Idea", "PWA", "WebRTC", "Full Stack"],
+    type: "pawty",
+    previewTitle: "Pawty",
+    previewLabel: "A DATING APP. FOR PETS.",
+    liveDemo: "https://mayhem-gold.vercel.app/",
+    sourceUnavailable: true,
+  },
 ];
 const projectCount = String(projects.length).padStart(2, "0");
 const steps = [
